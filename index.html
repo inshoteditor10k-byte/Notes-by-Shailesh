@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Admin Panel — Shailesh QA Marketplace</title>
+  <title>Admin Panel — Shailesh QA & Affiliate Marketplace</title>
   
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   
-  <!-- Razorpay Checkout Library for Direct Mode Testing -->
+  <!-- Razorpay Checkout Library for Live Customer Gateway -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <!-- Chart.js 4.4.1 -->
@@ -123,6 +123,7 @@
       padding: 2px 7px; border-radius: var(--radius-full); color: var(--electric-neon); font-weight: 700;
     }
     .nav-badge.danger { background: var(--rose-500); color: #fff; }
+    .nav-badge.amber { background: var(--amber-500); color: #000; }
 
     .sidebar-footer {
       padding: 14px 18px; border-top: 1px solid var(--border-subtle);
@@ -161,8 +162,6 @@
       font-size: 0.74rem; font-weight: 700;
     }
     .gateway-indicator.server-live { color: var(--emerald-500); border-color: rgba(16, 185, 129, 0.4); }
-    .gateway-indicator.server-test { color: var(--amber-500); border-color: rgba(245, 158, 11, 0.4); }
-    .gateway-indicator.direct-test { color: var(--electric-cyan); border-color: rgba(0, 210, 255, 0.4); }
     .gateway-indicator.disabled { color: var(--rose-500); border-color: rgba(239, 68, 68, 0.4); }
     .gateway-indicator.unverified { color: var(--text-dim); border-color: var(--border-subtle); }
     .gateway-indicator .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
@@ -193,23 +192,6 @@
     .dash-card-title i { color: var(--electric-cyan); }
     .dash-card-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
 
-    /* Section Tabs */
-    .dashboard-scope-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .scope-tab-btn {
-      padding: 9px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
-      background: var(--surface); color: var(--text-muted); font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 8px;
-    }
-    .scope-tab-btn:hover { background: var(--surface-card-hover); color: #FFF; }
-    .scope-tab-btn.active.live {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(0, 210, 255, 0.15));
-      border-color: var(--emerald-500); color: #FFF; box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
-    }
-    .scope-tab-btn.active.test {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(239, 68, 68, 0.15));
-      border-color: var(--amber-500); color: #FFF; box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
-    }
-
     /* Metrics Grid */
     .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .metric-card {
@@ -236,7 +218,7 @@
     }
     .metric-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
 
-    /* Gateway Telemetry Banner on Dashboard */
+    /* Gateway Live Telemetry Banner */
     .gw-telemetry-strip {
       background: linear-gradient(135deg, rgba(14, 26, 56, 0.95), rgba(7, 14, 32, 0.95));
       border: 1px solid var(--border-glow);
@@ -270,43 +252,9 @@
     .btn-secondary:hover:not(:disabled) { background: var(--surface-card-hover); border-color: var(--electric-cyan); }
     .btn-danger { background: var(--rose-subtle); border-color: rgba(239, 68, 68, 0.35); color: var(--rose-500); }
     .btn-danger:hover:not(:disabled) { background: var(--rose-500); color: #FFF; }
+    .btn-success { background: var(--emerald-subtle); border-color: rgba(16, 185, 129, 0.35); color: var(--emerald-500); }
+    .btn-success:hover:not(:disabled) { background: var(--emerald-500); color: #FFF; }
     .btn-sm { padding: 6px 12px; font-size: 0.76rem; border-radius: var(--radius-sm); }
-
-    /* Dual Mode Switcher */
-    .dual-mode-pill-box {
-      background: var(--surface-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 6px;
-      display: inline-flex;
-      gap: 6px;
-    }
-    .mode-pill-btn {
-      padding: 8px 18px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .mode-pill-btn.active.server {
-      background: linear-gradient(135deg, rgba(0, 102, 255, 0.3), rgba(0, 210, 255, 0.2));
-      border-color: var(--electric-cyan);
-      color: #FFF;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.25);
-    }
-    .mode-pill-btn.active.direct {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(239, 68, 68, 0.2));
-      border-color: var(--amber-500);
-      color: #FFF;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
-    }
 
     /* Form Controls */
     .form-group { margin-bottom: 20px; }
@@ -353,10 +301,10 @@
       padding: 3px 10px; border-radius: var(--radius-full);
       font-size: 0.72rem; font-weight: 700;
     }
-    .badge-published, .badge-successful, .badge-active, .badge-live, .badge-resolved {
+    .badge-published, .badge-successful, .badge-active, .badge-live, .badge-resolved, .badge-approved {
       background: var(--emerald-subtle); color: var(--emerald-500); border: 1px solid rgba(16, 185, 129, 0.3);
     }
-    .badge-draft, .badge-pending, .badge-inactive, .badge-test {
+    .badge-draft, .badge-pending, .badge-inactive {
       background: var(--amber-subtle); color: var(--amber-500); border: 1px solid rgba(245, 158, 11, 0.3);
     }
     .badge-in_progress {
@@ -378,6 +326,7 @@
     }
     .action-icon:hover { background: var(--surface-card-hover); color: var(--electric-cyan); border-color: var(--electric-cyan); }
     .action-icon.danger:hover { color: var(--rose-500); border-color: var(--rose-500); }
+    .action-icon.success:hover { color: var(--emerald-500); border-color: var(--emerald-500); }
 
     /* Modals & Toasts */
     .modal-backdrop {
@@ -420,6 +369,28 @@
     .toast-bubble.warning { border-left-color: var(--amber-500); }
     @keyframes toastSlide { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
+    /* Helper Callout Box */
+    .helper-box {
+      background: rgba(0, 102, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 14px;
+      font-size: 0.82rem; color: #BAE6FD; line-height: 1.5;
+    }
+    .helper-box strong { color: #FFF; }
+
+    /* Affiliate Image Contain Preview Box */
+    .affiliate-img-preview-box {
+      width: 100%; height: 210px; background: var(--surface-input);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; margin-top: 10px;
+    }
+    .affiliate-img-preview-box img {
+      max-width: 100%; max-height: 100%; object-fit: contain; display: none;
+    }
+    .affiliate-img-preview-box .placeholder-msg {
+      text-align: center; color: var(--text-dim); font-size: 0.8rem;
+    }
+
     /* Support Chat View */
     .support-chat-history {
       display: flex; flex-direction: column; gap: 12px; max-height: 280px; overflow-y: auto;
@@ -446,7 +417,7 @@
     .investigate-badge-box.verified-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald-500); color: #6EE7B7; }
     .investigate-badge-box.unverified-claim { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--amber-500); color: #FCD34D; }
 
-    /* Image URL System Components */
+    /* Image URL System Components for Solved Papers */
     .thumb-url-preview-card {
       display: flex; gap: 16px; align-items: center; background: var(--surface-input);
       border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-top: 10px;
@@ -535,7 +506,7 @@
       <div class="sidebar-header">
         <div class="brand-logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
         <div class="brand-title-wrap">
-          <h1>SHAILESH QA</h1>
+          <h1>SHAILesh QA</h1>
           <span>Admin Portal</span>
         </div>
       </div>
@@ -545,6 +516,19 @@
         <a class="nav-item active" data-view="dashboard">
           <i class="fa-solid fa-chart-pie"></i>
           <span>Dashboard</span>
+        </a>
+
+        <!-- NEW: AFFILIATE MARKETPLACE SECTION -->
+        <div class="nav-section-title">Affiliate Marketplace</div>
+        <a class="nav-item" data-view="affiliate-products">
+          <i class="fa-solid fa-store"></i>
+          <span>Affiliate Products</span>
+          <span class="nav-badge amber" id="badgePendingAffiliate">0</span>
+        </a>
+        <a class="nav-item" data-view="affiliate-fees">
+          <i class="fa-solid fa-receipt"></i>
+          <span>₹19 Upload Payments</span>
+          <span class="nav-badge" id="badgeAffiliateFeesCount">0</span>
         </a>
 
         <div class="nav-section-title">Support & Users</div>
@@ -577,7 +561,7 @@
           <span>Chapters</span>
         </a>
 
-        <div class="nav-section-title">Product Catalog</div>
+        <div class="nav-section-title">Solved Papers Catalog</div>
         <a class="nav-item" data-view="upload-paper">
           <i class="fa-solid fa-cloud-arrow-up"></i>
           <span>Upload Paper</span>
@@ -595,7 +579,7 @@
         </a>
         <a class="nav-item" data-view="razorpay">
           <i class="fa-solid fa-credit-card"></i>
-          <span>Razorpay Dual Mode</span>
+          <span>Razorpay Live Gateway</span>
         </a>
         <a class="nav-item" data-view="sales-reports">
           <i class="fa-solid fa-chart-line"></i>
@@ -622,7 +606,7 @@
           <div class="admin-avatar">SQ</div>
           <div class="admin-meta">
             <div class="name">Shailesh Admin</div>
-            <div class="role">RTDB Connected</div>
+            <div class="role">Live Production</div>
           </div>
         </div>
         <button class="btn-icon" id="sidebarSyncBtn" title="Force Sync">
@@ -644,14 +628,14 @@
           </button>
           <div class="topbar-title">
             <h2 id="viewHeading">Dashboard Overview</h2>
-            <p id="viewSubheading">Real-time marketplace telemetry and sales management</p>
+            <p id="viewSubheading">Real-time marketplace telemetry, live revenue, and affiliate management</p>
           </div>
         </div>
 
         <div class="topbar-right">
-          <div class="gateway-indicator unverified" id="gatewayStatusBadge">
+          <div class="gateway-indicator server-live" id="gatewayStatusBadge">
             <span class="status-dot"></span>
-            <span id="gatewayStatusText">Gateway Checking...</span>
+            <span id="gatewayStatusText">Razorpay: LIVE</span>
           </div>
           <button class="btn btn-secondary btn-sm" onclick="exportDatabaseJson()">
             <i class="fa-solid fa-download"></i> Backup
@@ -667,66 +651,56 @@
         <!-- ========================================== -->
         <section class="view-pane active" id="pane-dashboard">
           
-          <!-- GATEWAY TELEMETRY STRIP -->
+          <!-- GATEWAY TELEMETRY STRIP (STRICT LIVE ENVIRONMENT) -->
           <div class="gw-telemetry-strip" id="dashGatewayTelemetryStrip">
             <div class="gw-telemetry-item">
-              <span class="gw-telemetry-lbl"><i class="fa-solid fa-sliders"></i> Gateway Architecture</span>
-              <span class="gw-telemetry-val" id="telemetryModeText">
-                <span class="status-badge badge-active" id="telemetryModeBadge">Server Mode (Backend ON)</span>
+              <span class="gw-telemetry-lbl"><i class="fa-solid fa-shield-halved"></i> Gateway Architecture</span>
+              <span class="gw-telemetry-val">
+                <span class="status-badge badge-published"><i class="fa-solid fa-lock"></i> Live Cloud Server</span>
               </span>
             </div>
             <div class="gw-telemetry-item">
-              <span class="gw-telemetry-lbl"><i class="fa-solid fa-server"></i> Backend Health</span>
+              <span class="gw-telemetry-lbl"><i class="fa-solid fa-server"></i> Cloudflare Worker</span>
               <span class="gw-telemetry-val" id="telemetryBackendStatus">
                 <span class="status-badge badge-pending">Checking...</span>
               </span>
             </div>
             <div class="gw-telemetry-item">
-              <span class="gw-telemetry-lbl"><i class="fa-solid fa-toggle-on"></i> Razorpay Active</span>
+              <span class="gw-telemetry-lbl"><i class="fa-solid fa-bolt"></i> Live Gateway</span>
               <span class="gw-telemetry-val" id="telemetryRzpStatus">
-                <span class="status-badge badge-published">Active</span>
+                <span class="status-badge badge-published">Active Live</span>
               </span>
             </div>
             <div class="gw-telemetry-item">
-              <span class="gw-telemetry-lbl"><i class="fa-solid fa-vial"></i> Current Mode</span>
-              <span class="gw-telemetry-val" id="telemetryEnvText">
-                <span class="status-badge badge-test">TEST Sandbox</span>
+              <span class="gw-telemetry-lbl"><i class="fa-solid fa-store"></i> Affiliate Pending</span>
+              <span class="gw-telemetry-val">
+                <span class="status-badge badge-draft" id="dashPendingAffiliateBadge">0 Pending</span>
               </span>
             </div>
             <div class="gw-telemetry-item">
               <span class="gw-telemetry-lbl"><i class="fa-solid fa-headset"></i> Pending Support</span>
-              <span class="gw-telemetry-val" id="telemetryPendingTickets">
+              <span class="gw-telemetry-val">
                 <span class="status-badge badge-draft" id="dashPendingTicketsBadge">0 Pending</span>
               </span>
             </div>
             <div class="gw-telemetry-item">
-              <span class="gw-telemetry-lbl"><i class="fa-solid fa-receipt"></i> Last Transaction</span>
+              <span class="gw-telemetry-lbl"><i class="fa-solid fa-receipt"></i> Last Live Transaction</span>
               <span class="gw-telemetry-val" id="telemetryLastPaymentText">
                 <span style="color:var(--text-dim); font-size:0.8rem;">No transactions</span>
               </span>
             </div>
           </div>
 
-          <!-- DASHBOARD REVENUE ISOLATION TABS -->
-          <div class="dashboard-scope-tabs">
-            <button type="button" class="scope-tab-btn active live" id="tabLiveDash" onclick="switchDashboardViewScope('live')">
-              <i class="fa-solid fa-bolt"></i> Live Mode Dashboard (Real Captured Revenue)
-            </button>
-            <button type="button" class="scope-tab-btn test" id="tabTestDash" onclick="switchDashboardViewScope('test')">
-              <i class="fa-solid fa-vial"></i> Test Mode Dashboard (Sandbox Simulation)
-            </button>
-          </div>
-
           <!-- LIVE DASHBOARD METRICS CONTAINER -->
-          <div id="dashLiveScopeContainer">
+          <div>
             <div class="metrics-grid">
               <div class="metric-card">
                 <div class="metric-top">
                   <div class="metric-icon-wrap icon-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
-                  <span class="status-badge badge-live">Live Net</span>
+                  <span class="status-badge badge-live">Verified Net</span>
                 </div>
                 <div class="metric-value" id="dashVerifiedLiveRevenue">&#8377;0</div>
-                <div class="metric-label">Total Verified Live Revenue (After Refunds)</div>
+                <div class="metric-label">Total Verified Live Net Revenue</div>
               </div>
 
               <div class="metric-card">
@@ -749,11 +723,20 @@
 
               <div class="metric-card">
                 <div class="metric-top">
+                  <div class="metric-icon-wrap icon-amber"><i class="fa-solid fa-store"></i></div>
+                  <span class="status-badge badge-active">Affiliate</span>
+                </div>
+                <div class="metric-value" id="dashTotalAffiliateProducts">0</div>
+                <div class="metric-label">Total Affiliate Products</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-top">
                   <div class="metric-icon-wrap icon-green"><i class="fa-solid fa-circle-check"></i></div>
                   <span class="status-badge badge-live">Live</span>
                 </div>
                 <div class="metric-value" id="dashLiveSuccessCount">0</div>
-                <div class="metric-label">Successful Live Payments</div>
+                <div class="metric-label">Successful Customer Payments</div>
               </div>
 
               <div class="metric-card">
@@ -776,61 +759,11 @@
 
               <div class="metric-card">
                 <div class="metric-top">
-                  <div class="metric-icon-wrap icon-blue"><i class="fa-solid fa-cart-shopping"></i></div>
-                  <span class="status-badge badge-active">Live Orders</span>
-                </div>
-                <div class="metric-value" id="dashLiveTotalOrders">0</div>
-                <div class="metric-label">Total Live Orders Logged</div>
-              </div>
-
-              <div class="metric-card">
-                <div class="metric-top">
-                  <div class="metric-icon-wrap icon-blue"><i class="fa-solid fa-images"></i></div>
+                  <div class="metric-icon-wrap icon-blue"><i class="fa-solid fa-book"></i></div>
                   <span class="status-badge badge-active">Catalog</span>
                 </div>
                 <div class="metric-value" id="dashTotalProducts">0</div>
                 <div class="metric-label">Total Solved Papers</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TEST DASHBOARD METRICS CONTAINER -->
-          <div id="dashTestScopeContainer" style="display: none;">
-            <div class="metrics-grid">
-              <div class="metric-card">
-                <div class="metric-top">
-                  <div class="metric-icon-wrap icon-amber"><i class="fa-solid fa-vial"></i></div>
-                  <span class="status-badge badge-test">Isolated Sandbox</span>
-                </div>
-                <div class="metric-value" id="dashTestRevenue">&#8377;0</div>
-                <div class="metric-label">Test Sandbox Revenue (Never mixed in real money)</div>
-              </div>
-
-              <div class="metric-card">
-                <div class="metric-top">
-                  <div class="metric-icon-wrap icon-amber"><i class="fa-solid fa-flask"></i></div>
-                  <span class="status-badge badge-test">Sandbox</span>
-                </div>
-                <div class="metric-value" id="dashTestSuccessCount">0</div>
-                <div class="metric-label">Successful Test Payments</div>
-              </div>
-
-              <div class="metric-card">
-                <div class="metric-top">
-                  <div class="metric-icon-wrap icon-rose"><i class="fa-solid fa-circle-xmark"></i></div>
-                  <span class="status-badge badge-failed">Failed</span>
-                </div>
-                <div class="metric-value" id="dashTestFailedCount">0</div>
-                <div class="metric-label">Failed Test Payments</div>
-              </div>
-
-              <div class="metric-card">
-                <div class="metric-top">
-                  <div class="metric-icon-wrap icon-purple"><i class="fa-solid fa-cart-shopping"></i></div>
-                  <span class="status-badge badge-test">Test Orders</span>
-                </div>
-                <div class="metric-value" id="dashTestTotalOrders">0</div>
-                <div class="metric-label">Total Test Orders Logged</div>
               </div>
             </div>
           </div>
@@ -841,7 +774,7 @@
               <div class="dash-card-header">
                 <div>
                   <div class="dash-card-title"><i class="fa-solid fa-chart-area"></i> Verified Live Net Revenue Trend (7 Days)</div>
-                  <div class="dash-card-sub">Daily captured real payments with refund deductions applied (Test earnings quarantined)</div>
+                  <div class="dash-card-sub">Daily captured real payments with refund deductions applied</div>
                 </div>
               </div>
               <div style="height: 280px;">
@@ -853,7 +786,7 @@
               <div class="dash-card-header">
                 <div>
                   <div class="dash-card-title"><i class="fa-solid fa-chart-pie"></i> Payment Settlement Health</div>
-                  <div class="dash-card-sub">Live Captured vs Refunds vs Test vs Failures</div>
+                  <div class="dash-card-sub">Live Captured vs Refunds vs Declines</div>
                 </div>
               </div>
               <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
@@ -867,23 +800,23 @@
             <div class="dash-card">
               <div class="dash-card-header">
                 <div>
-                  <div class="dash-card-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Uploads</div>
-                  <div class="dash-card-sub">Recently cataloged question answer papers</div>
+                  <div class="dash-card-title"><i class="fa-solid fa-store"></i> Latest Affiliate Submissions</div>
+                  <div class="dash-card-sub">Affiliate products awaiting review or newly listed</div>
                 </div>
-                <button class="btn btn-secondary btn-sm" onclick="navigateTo('all-papers')">View All</button>
+                <button class="btn btn-secondary btn-sm" onclick="navigateTo('affiliate-products')">Manage</button>
               </div>
               <div class="table-container">
                 <table class="data-table">
                   <thead>
                     <tr>
+                      <th>Image</th>
                       <th>Title</th>
-                      <th>Class</th>
-                      <th>Price</th>
+                      <th>Discount Price</th>
                       <th>Status</th>
                     </tr>
                   </thead>
-                  <tbody id="dashRecentUploadsBody">
-                    <tr><td colspan="4" style="text-align: center; color: var(--text-dim);">No papers cataloged</td></tr>
+                  <tbody id="dashRecentAffiliateBody">
+                    <tr><td colspan="4" style="text-align: center; color: var(--text-dim);">No affiliate products submitted yet</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -903,7 +836,7 @@
                     <tr>
                       <th>Product</th>
                       <th>Amount</th>
-                      <th>Mode</th>
+                      <th>Status</th>
                       <th>Time</th>
                     </tr>
                   </thead>
@@ -918,11 +851,199 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- FEATURE 1 & 2: SUPPORT CENTER (HELP & COMPLAINTS DASHBOARD)    -->
+        <!-- VIEW: AFFILIATE PRODUCTS MANAGEMENT (NEW SECTION)              -->
+        <!-- ============================================================== -->
+        <section class="view-pane" id="pane-affiliate-products">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <div>
+                <div class="dash-card-title"><i class="fa-solid fa-store"></i> Affiliate Products Management</div>
+                <div class="dash-card-sub">Review user-submitted affiliate products, approve/reject listings, or create admin products with ₹0 fee.</div>
+              </div>
+              <button class="btn btn-primary" onclick="openAffiliateProductModal()">
+                <i class="fa-solid fa-plus"></i> Add Affiliate Product (Admin ₹0)
+              </button>
+            </div>
+
+            <!-- Affiliate Metrics -->
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-blue"><i class="fa-solid fa-boxes-stacked"></i></div>
+                  <span class="status-badge badge-active">Total</span>
+                </div>
+                <div class="metric-value" id="affStatTotal">0</div>
+                <div class="metric-label">Total Affiliate Products</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-amber"><i class="fa-solid fa-clock"></i></div>
+                  <span class="status-badge badge-pending">Needs Action</span>
+                </div>
+                <div class="metric-value" id="affStatPending">0</div>
+                <div class="metric-label">Pending Approval</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-green"><i class="fa-solid fa-circle-check"></i></div>
+                  <span class="status-badge badge-approved">Live Store</span>
+                </div>
+                <div class="metric-value" id="affStatApproved">0</div>
+                <div class="metric-label">Approved & Published</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-rose"><i class="fa-solid fa-ban"></i></div>
+                  <span class="status-badge badge-rejected">Rejected</span>
+                </div>
+                <div class="metric-value" id="affStatRejected">0</div>
+                <div class="metric-label">Rejected Listings</div>
+              </div>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="form-control" id="affSearchInput" placeholder="Search by title, UID, or link..." oninput="renderAffiliateProductsTable()" />
+              </div>
+
+              <div style="min-width: 170px;">
+                <select class="form-control" id="affStatusFilter" onchange="renderAffiliateProductsTable()">
+                  <option value="">All Approval Statuses</option>
+                  <option value="pending">Pending Approval</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+
+              <div style="min-width: 150px;">
+                <select class="form-control" id="affActiveFilter" onchange="renderAffiliateProductsTable()">
+                  <option value="">All Visibility</option>
+                  <option value="active">Active Only</option>
+                  <option value="inactive">Inactive Only</option>
+                </select>
+              </div>
+
+              <button class="btn btn-secondary btn-sm" onclick="resetAffiliateFilters()">Clear Filters</button>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product Image</th>
+                    <th>Title & Description</th>
+                    <th>Pricing</th>
+                    <th>Affiliate Link</th>
+                    <th>Uploaded By</th>
+                    <th>Approval</th>
+                    <th>Visibility</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="affiliateProductsTableBody">
+                  <tr><td colspan="9" style="text-align:center; color:var(--text-dim);">Loading affiliate products...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW: ₹19 AFFILIATE UPLOAD PAYMENTS LEDGER (NEW SECTION)       -->
+        <!-- ============================================================== -->
+        <section class="view-pane" id="pane-affiliate-fees">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <div>
+                <div class="dash-card-title"><i class="fa-solid fa-receipt"></i> User ₹19 Upload Fee Payments Ledger</div>
+                <div class="dash-card-sub">Audit trail of verified ₹19 listing fees paid by users. Each payment unlocks strictly 1 affiliate product submission.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="exportAffiliateFeesCsv()">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+            </div>
+
+            <!-- Fee Metrics -->
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                  <span class="status-badge badge-live">Verified</span>
+                </div>
+                <div class="metric-value" id="affFeeTotalRevenue">&#8377;0</div>
+                <div class="metric-label">Total Verified Listing Fees</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-blue"><i class="fa-solid fa-circle-check"></i></div>
+                  <span class="status-badge badge-live">Count</span>
+                </div>
+                <div class="metric-value" id="affFeeVerifiedCount">0</div>
+                <div class="metric-label">Verified ₹19 Transactions</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-top">
+                  <div class="metric-icon-wrap icon-rose"><i class="fa-solid fa-circle-xmark"></i></div>
+                  <span class="status-badge badge-failed">Failed</span>
+                </div>
+                <div class="metric-value" id="affFeeFailedCount">0</div>
+                <div class="metric-label">Failed / Pending Attempts</div>
+              </div>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="filter-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="form-control" id="affFeeSearchInput" placeholder="Search by User UID, Payment ID, Order ID, Product ID..." oninput="renderAffiliateFeesTable()" />
+              </div>
+              <div style="min-width: 170px;">
+                <select class="form-control" id="affFeeStatusFilter" onchange="renderAffiliateFeesTable()">
+                  <option value="">All Statuses</option>
+                  <option value="successful">Successful (Verified)</option>
+                  <option value="pending">Pending</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Fees Table -->
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Payment ID</th>
+                    <th>Razorpay Order ID</th>
+                    <th>User UID</th>
+                    <th>Amount</th>
+                    <th>Linked Product ID</th>
+                    <th>Status</th>
+                    <th>Submission Quota</th>
+                  </tr>
+                </thead>
+                <tbody id="affiliateFeesTableBody">
+                  <tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No ₹19 listing fee records found</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW: SUPPORT CENTER (HELP & COMPLAINTS DASHBOARD)             -->
         <!-- ============================================================== -->
         <section class="view-pane" id="pane-support-center">
           
-          <!-- Support Stats -->
           <div class="metrics-grid">
             <div class="metric-card">
               <div class="metric-top">
@@ -970,12 +1091,11 @@
             </div>
           </div>
 
-          <!-- Ticket Filtering Toolbar -->
           <div class="dash-card">
             <div class="dash-card-header">
               <div>
                 <div class="dash-card-title"><i class="fa-solid fa-ticket"></i> Support Ticket Management</div>
-                <div class="dash-card-sub">Review real student complaints, view Razorpay Order/Payment IDs, write replies and manage ticket lifecycles.</div>
+                <div class="dash-card-sub">Review student complaints, view Razorpay Order/Payment IDs, write replies and manage ticket lifecycles.</div>
               </div>
             </div>
 
@@ -1027,7 +1147,7 @@
                   </tr>
                 </thead>
                 <tbody id="supportTicketsTableBody">
-                  <tr><td colspan="8" style="text-align:center; color:var(--text-dim);">Loading support tickets from Firebase...</td></tr>
+                  <tr><td colspan="8" style="text-align:center; color:var(--text-dim);">Loading support tickets...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1035,7 +1155,7 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- FEATURE 3, 4 & 5: USER MANAGEMENT & ACCESS INVESTIGATION      -->
+        <!-- VIEW: USER MANAGEMENT & ACCESS INVESTIGATION                   -->
         <!-- ============================================================== -->
         <section class="view-pane" id="pane-user-management">
           
@@ -1047,7 +1167,6 @@
               </div>
             </div>
 
-            <!-- Search by UID Input with Universal Resolution -->
             <div style="display:flex; gap:10px; margin-bottom: 24px; max-width:850px; flex-wrap:wrap;">
               <div class="search-box" style="flex:1; min-width:260px;">
                 <i class="fa-solid fa-id-badge"></i>
@@ -1061,7 +1180,6 @@
               </button>
             </div>
 
-            <!-- Discovered Students Quick Selector Pills -->
             <div style="margin-bottom:20px;">
               <span style="font-size:0.72rem; text-transform:uppercase; color:var(--text-dim); font-weight:700; letter-spacing:0.05em; display:block; margin-bottom:8px;">
                 Recently Discovered Active Users (Click to Investigate):
@@ -1071,10 +1189,8 @@
               </div>
             </div>
 
-            <!-- Investigation Output Card -->
             <div id="userInvestigationContainer" style="display:none;">
               
-              <!-- User Profile Header -->
               <div style="background:var(--surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px; margin-bottom:20px;">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
                   <div>
@@ -1095,15 +1211,14 @@
                   </div>
                 </div>
 
-                <!-- Discrepancy Diagnostics Bar -->
                 <div id="userDiscrepancyBadge" style="margin-top:16px;"></div>
               </div>
 
-              <!-- Purchased Products & Entitlements Section (Revoke/Grant Access) -->
+              <!-- Purchased Solved Papers -->
               <div style="margin-bottom:24px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                   <h4 style="font-size:0.95rem; font-weight:800; color:#FFF; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-lock-open" style="color:var(--electric-cyan);"></i> Purchased Papers & Download Access Entitlements
+                    <i class="fa-solid fa-lock-open" style="color:var(--electric-cyan);"></i> Purchased Solved Papers & Access Entitlements
                   </h4>
                   <span style="font-size:0.74rem; color:var(--text-dim);">Controls digital cloud access on User Panel</span>
                 </div>
@@ -1127,7 +1242,7 @@
                 </div>
               </div>
 
-              <!-- Complete Payment & Order History for this User -->
+              <!-- Complete Payment & Order History -->
               <div style="margin-bottom:24px;">
                 <h4 style="font-size:0.95rem; font-weight:800; color:#FFF; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
                   <i class="fa-solid fa-clock-rotate-left" style="color:var(--amber-500);"></i> Complete Payment & Attempt History
@@ -1138,22 +1253,21 @@
                       <tr>
                         <th>Date</th>
                         <th>Product</th>
-                        <th>Actual Price</th>
+                        <th>Price</th>
                         <th>Razorpay Order ID</th>
                         <th>Payment ID</th>
-                        <th>Mode</th>
                         <th>Status</th>
                         <th>Verification Status</th>
                       </tr>
                     </thead>
                     <tbody id="userPaymentHistoryTableBody">
-                      <tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No transactions found</td></tr>
+                      <tr><td colspan="7" style="text-align:center; color:var(--text-dim);">No transactions found</td></tr>
                     </tbody>
                   </table>
                 </div>
               </div>
 
-              <!-- Support Complaints Raised by this User -->
+              <!-- Support Complaints Raised -->
               <div>
                 <h4 style="font-size:0.95rem; font-weight:800; color:#FFF; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
                   <i class="fa-solid fa-headset" style="color:var(--purple-500);"></i> Support Tickets Raised by this Student
@@ -1182,7 +1296,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 2: CLASSES                            -->
+        <!-- VIEW: CLASSES                              -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-classes">
           <div class="dash-card">
@@ -1217,7 +1331,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 3: CLASS YEARS                        -->
+        <!-- VIEW: CLASS YEARS                          -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-years">
           <div class="dash-card">
@@ -1259,7 +1373,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 4: SUBJECTS HIERARCHY                 -->
+        <!-- VIEW: SUBJECTS HIERARCHY                   -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-subjects">
           <div class="dash-card">
@@ -1282,7 +1396,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 5: CHAPTERS                           -->
+        <!-- VIEW: CHAPTERS                             -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-chapters">
           <div class="dash-card">
@@ -1325,7 +1439,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 6: UPLOAD PAPER (IMAGE URL SYSTEM)    -->
+        <!-- VIEW: UPLOAD PAPER (IMAGE URL SYSTEM)      -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-upload-paper">
           <div class="dash-card">
@@ -1351,7 +1465,6 @@
                 <div class="form-group">
                   <label class="form-label">Actual Price in INR (&#8377;) <span class="req">*</span></label>
                   <input type="number" min="0" step="1" class="form-control" id="paperPrice" placeholder="Enter 0 for Free or e.g. 199" required />
-                  <span style="font-size:0.7rem; color:var(--text-muted); margin-top:3px; display:block;">Dynamic price strictly enforced during Razorpay Order creation</span>
                 </div>
               </div>
 
@@ -1477,7 +1590,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 7: ALL PAPERS (CATALOG)               -->
+        <!-- VIEW: ALL PAPERS (CATALOG)                 -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-all-papers">
           <div class="dash-card">
@@ -1524,7 +1637,7 @@
                   <tr>
                     <th>Thumbnail</th>
                     <th>Title & Classification</th>
-                    <th>Actual Price</th>
+                    <th>Price</th>
                     <th>QA Images</th>
                     <th>Status</th>
                     <th>Featured</th>
@@ -1540,7 +1653,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 8: PURCHASES                          -->
+        <!-- VIEW: PURCHASES                            -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-purchases">
           <div class="dash-card">
@@ -1569,14 +1682,13 @@
                     <th>Product Title</th>
                     <th>Customer UID</th>
                     <th>Amount</th>
-                    <th>Mode</th>
                     <th>Payment ID</th>
                     <th>Date & Time</th>
                     <th>Entitlement Status</th>
                   </tr>
                 </thead>
                 <tbody id="purchasesTableBody">
-                  <tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No purchases registered</td></tr>
+                  <tr><td colspan="7" style="text-align:center; color:var(--text-dim);">No purchases registered</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1584,71 +1696,46 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- VIEW 9: RAZORPAY CONTROL CENTER (DUAL MODE: SERVER & DIRECT)   -->
+        <!-- VIEW: RAZORPAY LIVE CONTROL CENTER (LIVE PRODUCTION ONLY)      -->
         <!-- ============================================================== -->
         <section class="view-pane" id="pane-razorpay">
           
-          <div class="dash-card" style="border-left: 4px solid var(--electric-cyan);">
+          <div class="dash-card" style="border-left: 4px solid var(--emerald-500);">
             <div class="dash-card-header">
               <div>
                 <div class="dash-card-title">
-                  <i class="fa-solid fa-credit-card"></i> Razorpay Payment Gateway Control Center
+                  <i class="fa-solid fa-credit-card"></i> Razorpay Live Payment Gateway Control Center
                 </div>
                 <div class="dash-card-sub">
-                  Configure Server Mode (Backend ON) vs. Direct Mode (Backend OFF) and isolate Test & Live environments.
+                  Strict Live Production Gateway. Orders & HMAC-SHA256 signatures are securely processed by Cloudflare Worker.
                 </div>
-              </div>
-
-              <!-- Master Switch Pill Selector -->
-              <div class="dual-mode-pill-box">
-                <button type="button" class="mode-pill-btn active server" id="btnModeServer" onclick="setDualBackendMode('server')">
-                  <i class="fa-solid fa-server"></i> Backend ON (Server Mode)
-                </button>
-                <button type="button" class="mode-pill-btn" id="btnModeDirect" onclick="setDualBackendMode('direct')">
-                  <i class="fa-solid fa-bolt"></i> Backend OFF (Direct Mode)
-                </button>
-              </div>
-            </div>
-
-            <div id="gatewayModeBanner" class="backend-alert-box" style="margin-bottom: 0;"></div>
-          </div>
-
-          <div class="dash-card">
-            <div class="dash-card-header">
-              <div>
-                <div class="dash-card-title"><i class="fa-solid fa-sliders"></i> Gateway Architecture & Credentials</div>
-                <div class="dash-card-sub" id="modeConfigSubtitle">Active Mode: Server Mode (Trusted Cloud Function Architecture)</div>
               </div>
               <div style="display:flex; gap:10px;">
                 <button class="btn btn-secondary btn-sm" id="btnTestConn" onclick="testActualGatewayConnection()">
-                  <i class="fa-solid fa-plug-circle-check"></i> Test Connection
+                  <i class="fa-solid fa-plug-circle-check"></i> Test Backend Ping
                 </button>
                 <button class="btn btn-primary btn-sm" onclick="saveGatewayConfiguration()">
-                  <i class="fa-solid fa-floppy-disk"></i> Save Configuration
+                  <i class="fa-solid fa-floppy-disk"></i> Save Live Gateway Settings
                 </button>
               </div>
             </div>
 
-            <!-- Global Environment & Gateway Status -->
             <div class="form-grid-3">
-              <div class="form-group">
-                <label class="form-label">Active Environment <span class="req">*</span></label>
-                <select class="form-control" id="cfgRzpMode" onchange="onEnvironmentModeChanged()">
-                  <option value="test">Test Mode (Sandbox — Safe Testing)</option>
-                  <option value="live">Live Mode (Production — Real Charges)</option>
-                </select>
-              </div>
-
               <div class="form-group">
                 <label class="form-label">Gateway Status <span class="req">*</span></label>
                 <select class="form-control" id="cfgRzpActive" onchange="updateGatewayStatusIndicator()">
-                  <option value="active">Active (Accepting Checkouts)</option>
+                  <option value="active">Active Live (Accepting Checkouts)</option>
                   <option value="disabled">Disabled / Inactive (Pause Payments)</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label class="form-label">Connection Health Status</label>
+                <label class="form-label">Environment</label>
+                <input type="text" class="form-control" value="Live Production Mode" disabled />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Backend Worker Health Status</label>
                 <div style="padding:10px 14px; background:var(--surface-input); border:1px solid var(--border-subtle); border-radius:var(--radius-md); font-size:0.84rem; display:flex; align-items:center; gap:8px;" id="connStatusBox">
                   <i class="fa-solid fa-circle-question" style="color:var(--text-dim);" id="connStatusIcon"></i>
                   <span id="connStatusText" style="color:var(--text-muted); font-weight:600;">Not Tested</span>
@@ -1656,113 +1743,46 @@
               </div>
             </div>
 
-            <!-- SERVER MODE CONTAINER (Backend ON) -->
-            <div id="containerServerMode">
-              <div class="form-group">
-                <label class="form-label">Trusted Backend API URL (Cloudflare Worker / Node Server) <span class="req">*</span></label>
-                <input type="url" class="form-control" id="cfgBackendUrl" placeholder="https://shailesh-qa-payment-api.growtrading453.workers.dev" />
-                <span style="font-size:0.72rem; color:var(--text-muted); margin-top:3px; display:block;">
-                  Points to your Cloudflare Worker URL. Handles order creation, D1 synchronization, and server-side HMAC-SHA256 signature verification.
-                </span>
-              </div>
+            <div class="form-group">
+              <label class="form-label">Trusted Backend API URL (Cloudflare Worker) <span class="req">*</span></label>
+              <input type="url" class="form-control" id="cfgBackendUrl" placeholder="https://shailesh-qa-payment-api.growtrading453.workers.dev" />
+              <span style="font-size:0.72rem; color:var(--text-muted); margin-top:3px; display:block;">
+                Communicates with your Cloudflare Worker to securely create orders and verify payments. Razorpay secrets are never exposed on client devices.
+              </span>
+            </div>
 
-              <div style="background:var(--surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px; margin-top:14px;">
-                <h4 style="font-size:0.9rem; font-weight:800; color:#FFF; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-                  <i class="fa-solid fa-shield-halved" style="color:var(--electric-cyan);"></i> Server Mode Credentials (Keys public, Secrets synced to Server Vault)
-                </h4>
-                
-                <div class="form-grid-2">
-                  <div class="form-group" style="margin-bottom:12px;">
-                    <label class="form-label">Razorpay Test Key ID (rzp_test_...)</label>
-                    <input type="text" class="form-control" id="cfgTestKeyId" placeholder="rzp_test_..." />
-                  </div>
-                  <div class="form-group" style="margin-bottom:12px;">
-                    <label class="form-label">Update Test Secret (Syncs to Cloud Vault)</label>
-                    <div style="position:relative;">
-                      <input type="password" class="form-control" id="cfgTestSecret" placeholder="Enter new secret to store..." />
-                      <button type="button" class="btn-icon" style="position:absolute; right:4px; top:4px; height:32px; width:32px;" onclick="toggleInputSecretVisibility('cfgTestSecret', this)">
-                        <i class="fa-solid fa-eye"></i>
-                      </button>
-                    </div>
-                    <span id="statusTestSecret" style="font-size:0.72rem; color:var(--text-dim); margin-top:3px; display:block;">Backend Vault: Unconfigured</span>
-                  </div>
+            <div style="background:var(--surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:18px; margin-top:14px;">
+              <h4 style="font-size:0.9rem; font-weight:800; color:#FFF; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-shield-halved" style="color:var(--emerald-500);"></i> Razorpay Live Credentials
+              </h4>
+              
+              <div class="form-grid-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Razorpay Live Key ID (rzp_live_...) <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="cfgLiveKeyId" placeholder="rzp_live_..." />
                 </div>
-
-                <div class="form-grid-2">
-                  <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label">Razorpay Live Key ID (rzp_live_...)</label>
-                    <input type="text" class="form-control" id="cfgLiveKeyId" placeholder="rzp_live_..." />
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Update Live Secret (Syncs to Worker Vault)</label>
+                  <div style="position:relative;">
+                    <input type="password" class="form-control" id="cfgLiveSecret" placeholder="Enter new live secret..." />
+                    <button type="button" class="btn-icon" style="position:absolute; right:4px; top:4px; height:32px; width:32px;" onclick="toggleInputSecretVisibility('cfgLiveSecret', this)">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
                   </div>
-                  <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label">Update Live Secret (Syncs to Cloud Vault)</label>
-                    <div style="position:relative;">
-                      <input type="password" class="form-control" id="cfgLiveSecret" placeholder="Enter new secret to store..." />
-                      <button type="button" class="btn-icon" style="position:absolute; right:4px; top:4px; height:32px; width:32px;" onclick="toggleInputSecretVisibility('cfgLiveSecret', this)">
-                        <i class="fa-solid fa-eye"></i>
-                      </button>
-                    </div>
-                    <span id="statusLiveSecret" style="font-size:0.72rem; color:var(--text-dim); margin-top:3px; display:block;">Backend Vault: Unconfigured</span>
-                  </div>
+                  <span id="statusLiveSecret" style="font-size:0.72rem; color:var(--text-dim); margin-top:3px; display:block;">Backend Vault: Unconfigured</span>
                 </div>
               </div>
             </div>
 
-            <!-- DIRECT MODE CONTAINER (Backend OFF) -->
-            <div id="containerDirectMode" style="display: none;">
-              <div style="background:var(--surface); border:1px solid rgba(245, 158, 11, 0.35); border-radius:var(--radius-md); padding:18px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-                  <h4 style="font-size:0.92rem; font-weight:800; color:#FBBF24; display:flex; align-items:center; gap:8px;">
-                    <i class="fa-solid fa-bolt"></i> Direct Mode Configuration (Client-side Sandbox Testing)
-                  </h4>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="runDirectTestCheckout()">
-                    <i class="fa-solid fa-play"></i> Launch Test Checkout (Direct)
-                  </button>
-                </div>
-
-                <div class="form-grid-2">
-                  <div class="form-group">
-                    <label class="form-label">Direct Mode Test Key ID</label>
-                    <input type="text" class="form-control" id="cfgDirectTestKeyId" placeholder="rzp_test_..." />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Direct Mode Test Secret (Session Memory Only)</label>
-                    <div style="position:relative;">
-                      <input type="password" class="form-control" id="cfgDirectTestSecret" placeholder="Direct test secret..." />
-                      <button type="button" class="btn-icon" style="position:absolute; right:4px; top:4px; height:32px; width:32px;" onclick="toggleInputSecretVisibility('cfgDirectTestSecret', this)">
-                        <i class="fa-solid fa-eye"></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-grid-2">
-                  <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label">Direct Mode Live Key ID</label>
-                    <input type="text" class="form-control" id="cfgDirectLiveKeyId" placeholder="rzp_live_..." />
-                  </div>
-                  <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label">Direct Mode Live Secret (Session Memory Only)</label>
-                    <div style="position:relative;">
-                      <input type="password" class="form-control" id="cfgDirectLiveSecret" placeholder="Direct live secret..." />
-                      <button type="button" class="btn-icon" style="position:absolute; right:4px; top:4px; height:32px; width:32px;" onclick="toggleInputSecretVisibility('cfgDirectLiveSecret', this)">
-                        <i class="fa-solid fa-eye"></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Feedback Message Bar -->
             <div id="backendConnectionFeedback" style="display:none; padding:12px 16px; border-radius:var(--radius-md); font-size:0.82rem; margin-top:16px;"></div>
           </div>
 
-          <!-- Orders / Transaction Ledger -->
+          <!-- Live Transactions Ledger -->
           <div class="dash-card">
             <div class="dash-card-header">
               <div>
-                <div class="dash-card-title"><i class="fa-solid fa-receipt"></i> Orders & Transaction Management</div>
-                <div class="dash-card-sub">Complete audit ledger tracking actual prices, Test/Live modes, verification, and settlement integrity</div>
+                <div class="dash-card-title"><i class="fa-solid fa-receipt"></i> Orders & Live Transaction Management</div>
+                <div class="dash-card-sub">Audit ledger tracking real customer transactions, HMAC verification, and settlement integrity</div>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="exportTransactionsCsv()">
                 <i class="fa-solid fa-file-csv"></i> Export Ledger
@@ -1773,14 +1793,6 @@
               <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" class="form-control" id="txSearchFilter" placeholder="Search Order ID, Payment ID, Product Name..." oninput="renderTransactionsTable()" />
-              </div>
-
-              <div style="min-width: 160px;">
-                <select class="form-control" id="txModeFilter" onchange="renderTransactionsTable()">
-                  <option value="">All Modes (Live & Test)</option>
-                  <option value="live">Live Orders Only</option>
-                  <option value="test">Test Orders Only</option>
-                </select>
               </div>
 
               <div style="min-width: 160px;">
@@ -1801,17 +1813,16 @@
                     <th>Date</th>
                     <th>Product Name</th>
                     <th>Product ID</th>
-                    <th>Actual Amount</th>
+                    <th>Amount</th>
                     <th>Payment ID</th>
                     <th>Order ID</th>
-                    <th>Mode</th>
                     <th>Status</th>
                     <th>Verification</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="transactionsTableBody">
-                  <tr><td colspan="10" style="text-align:center; color:var(--text-dim);">No transactions recorded</td></tr>
+                  <tr><td colspan="9" style="text-align:center; color:var(--text-dim);">No transactions recorded</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1819,14 +1830,14 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 10: SALES & REVENUE (SCOPED AUDIT)    -->
+        <!-- VIEW: SALES & REVENUE (SCOPED AUDIT)       -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-sales-reports">
           <div class="dash-card">
             <div class="dash-card-header">
               <div>
                 <div class="dash-card-title"><i class="fa-solid fa-chart-line"></i> Sales & Revenue Management System</div>
-                <div class="dash-card-sub">Strict separation of Live Revenue from Test Sandbox. Zero fake demo amounts.</div>
+                <div class="dash-card-sub">Verified real captured revenue with automated refund deduction auditing.</div>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="exportSalesReportCsv()">
                 <i class="fa-solid fa-file-csv"></i> Export Sales CSV
@@ -1842,25 +1853,18 @@
                 <label class="form-label" style="margin:0;">To:</label>
                 <input type="date" class="form-control" id="reportEndDate" onchange="computeSalesReport()" />
               </div>
-              <div style="min-width: 170px;">
-                <select class="form-control" id="reportScopeFilter" onchange="computeSalesReport()">
-                  <option value="live">Live Revenue Scope (Real)</option>
-                  <option value="test">Test Sandbox Scope (Simulated)</option>
-                  <option value="all">Comparison (Both)</option>
-                </select>
-              </div>
               <button class="btn btn-secondary btn-sm" onclick="resetReportDateFilters()">Clear Dates</button>
             </div>
 
             <!-- Financial Summary Metrics -->
             <div class="metrics-grid" style="margin-top:14px;">
               <div class="metric-card">
-                <div class="metric-label">Period Verified Live Net Revenue</div>
+                <div class="metric-label">Period Verified Net Live Revenue</div>
                 <div class="metric-value" id="reportRevenue">&#8377;0</div>
               </div>
 
               <div class="metric-card">
-                <div class="metric-label">Live Gross Captured</div>
+                <div class="metric-label">Gross Live Revenue Captured</div>
                 <div class="metric-value" id="reportGrossRevenue">&#8377;0</div>
               </div>
 
@@ -1870,17 +1874,12 @@
               </div>
 
               <div class="metric-card">
-                <div class="metric-label">Test Sandbox Earnings (Isolated)</div>
-                <div class="metric-value" style="color:var(--amber-500);" id="reportTestRevenue">&#8377;0</div>
-              </div>
-
-              <div class="metric-card">
                 <div class="metric-label">Verified Live Orders</div>
                 <div class="metric-value" id="reportOrderCount">0</div>
               </div>
 
               <div class="metric-card">
-                <div class="metric-label">Average Order Value (Live)</div>
+                <div class="metric-label">Average Order Value</div>
                 <div class="metric-value" id="reportAvgOrder">&#8377;0</div>
               </div>
             </div>
@@ -1909,7 +1908,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 11: PROMOTIONS                        -->
+        <!-- VIEW: PROMOTIONS                           -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-promotions">
           <div class="dash-card">
@@ -1944,7 +1943,7 @@
         </section>
 
         <!-- ============================================================== -->
-        <!-- VIEW 12: SETTINGS (SUPPORT DETAILS, TIMINGS & POLICIES)        -->
+        <!-- VIEW: SETTINGS (SUPPORT DETAILS, TIMINGS & POLICIES)           -->
         <!-- ============================================================== -->
         <section class="view-pane" id="pane-settings">
           <div class="dash-card">
@@ -1964,7 +1963,7 @@
                 <i class="fa-solid fa-key" style="color:var(--electric-cyan);"></i> Admin Security & Server API Authorization Key
               </h4>
               <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px;">
-                This secret passkey authorizes your administrative commands to the Cloudflare Worker (<code>x-admin-key</code> header) for server-side user lookup, entitlement revocation, and refund adjustments.
+                This secret passkey authorizes your administrative commands to the Cloudflare Worker (<code>x-admin-key</code> header).
               </p>
               <div class="form-grid-2">
                 <div class="form-group" style="margin-bottom:0;">
@@ -2081,7 +2080,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 13: ACTIVITY LOGS                     -->
+        <!-- VIEW: ACTIVITY LOGS                        -->
         <!-- ========================================== -->
         <section class="view-pane" id="pane-activity-logs">
           <div class="dash-card">
@@ -2122,6 +2121,103 @@
   <!-- MODALS SYSTEM                              -->
   <!-- ========================================== -->
 
+  <!-- MODAL: CREATE / EDIT AFFILIATE PRODUCT -->
+  <div class="modal-backdrop" id="modalAffiliateProduct">
+    <div class="modal-box modal-md">
+      <div class="modal-head">
+        <h3 id="affiliateModalHead"><i class="fa-solid fa-store"></i> Add Affiliate Product</h3>
+        <button class="action-icon" onclick="closeModal('modalAffiliateProduct')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="formAffiliateProduct" onsubmit="handleAffiliateProductSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="fAffId" value="" />
+          <input type="hidden" id="fAffOwnerUid" value="" />
+          <input type="hidden" id="fAffPaymentId" value="" />
+
+          <!-- Hint for direct image URL -->
+          <div class="helper-box">
+            <i class="fa-solid fa-circle-info"></i> <strong>इमेज कैसे अपलोड करें?</strong><br>
+            Google खोलें &rarr; <strong>imgbb.com</strong> पर जाएँ &rarr; <strong>Upload Your Image</strong> &rarr; अपनी Gallery से Image चुनें &rarr; <strong>Direct Image URL</strong> कॉपी करके यहाँ Paste करें।<br>
+            <em>(नोट: केवल Direct Image URL मान्य है। HTML Embed Code स्वीकार नहीं होगा।)</em>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product Image URL (Direct HTTPS) <span class="req">*</span></label>
+            <input type="url" class="form-control" id="fAffImgUrl" placeholder="https://i.ibb.co/example/product.jpg" required oninput="updateAffiliateImgPreview()" />
+            
+            <div class="affiliate-img-preview-box">
+              <img id="affImgPreview" src="" alt="Product Preview" onload="onAffImgLoaded()" onerror="onAffImgError()" />
+              <div class="placeholder-msg" id="affImgPlaceholder">
+                <i class="fa-solid fa-image" style="font-size:1.8rem; margin-bottom:6px; display:block; color:var(--navy-600);"></i>
+                इमेज का प्रिव्यू यहाँ दिखाई देगा
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product Title <span class="req">*</span></label>
+            <input type="text" class="form-control" id="fAffTitle" placeholder="e.g. Class 12 Chemistry Super Revision Book 2026" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product Description</label>
+            <textarea class="form-control" id="fAffDesc" rows="3" placeholder="Key highlights, edition, author, paper details..."></textarea>
+          </div>
+
+          <!-- Pricing Grid with Auto Discount Calculation -->
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label">Original Price (&#8377;) <span class="req">*</span></label>
+              <input type="number" min="1" step="1" class="form-control" id="fAffOriginalPrice" placeholder="e.g. 499" required oninput="calculateAffiliateDiscount()" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Discounted Price (&#8377;) <span class="req">*</span></label>
+              <input type="number" min="0" step="1" class="form-control" id="fAffDiscountedPrice" placeholder="e.g. 299" required oninput="calculateAffiliateDiscount()" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Discount % (Auto)</label>
+              <input type="text" class="form-control" id="fAffDiscountPercent" value="0%" readonly style="background:var(--navy-800); color:var(--emerald-500); font-weight:800; font-family:'JetBrains Mono';" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Affiliate Buy Now Link (Mandatory) <span class="req">*</span></label>
+            <input type="url" class="form-control" id="fAffLink" placeholder="https://amzn.to/... or https://affiliate.example.com/..." required />
+            <span style="font-size:0.72rem; color:var(--text-muted); margin-top:3px; display:block;">
+              User panel पर जब छात्र "Buy Now" पर क्लिक करेंगे, तब सीधे इसी यूनीक एफिलिएट लिंक पर रीडायरेक्ट होंगे।
+            </span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Approval Status <span class="req">*</span></label>
+              <select class="form-control" id="fAffStatus">
+                <option value="approved">Approved</option>
+                <option value="pending">Pending Review</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="padding-top:28px;">
+              <label class="toggle-wrap">
+                <input type="checkbox" id="fAffActive" checked />
+                <span class="toggle-track"></span>
+                <span class="toggle-text">Active Listing (Publicly Visible)</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modalAffiliateProduct')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveAffiliate">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- All Users Directory Modal -->
   <div class="modal-backdrop" id="modalUsersDirectory">
     <div class="modal-box modal-lg">
@@ -2131,7 +2227,7 @@
       </div>
       <div class="modal-body">
         <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px;">
-          All users automatically discovered across Firebase transactions, entitlements, and support tickets:
+          All users automatically discovered across Firebase transactions, entitlements, support tickets, and affiliate submissions:
         </p>
         <div class="table-container">
           <table class="data-table">
@@ -2140,7 +2236,7 @@
                 <th>Identifier / UID</th>
                 <th>Name / Email</th>
                 <th>Total Purchases</th>
-                <th>Captured Spent</th>
+                <th>Live Spent</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -2156,7 +2252,7 @@
     </div>
   </div>
 
-  <!-- Support Ticket Complaint Details & Reply Modal -->
+  <!-- Support Ticket Complaint Details Modal -->
   <div class="modal-backdrop" id="modalTicketDetail">
     <div class="modal-box modal-md">
       <div class="modal-head">
@@ -2192,7 +2288,7 @@
         <button class="action-icon" onclick="closeModal('modalImageViewer')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body" style="display:flex; align-items:center; justify-content:center; background:#000; min-height:420px; padding:10px;">
-        <img id="imageViewerContent" src="" alt="QA Page Preview" style="max-width:100%; max-height:75vh; object-fit:contain; border-radius:var(--radius-sm);" />
+        <img id="imageViewerContent" src="" alt="Page Preview" style="max-width:100%; max-height:75vh; object-fit:contain; border-radius:var(--radius-sm);" />
       </div>
       <div class="modal-foot">
         <span id="imageViewerCaption" style="margin-right:auto; font-size:0.8rem; color:var(--text-muted);"></span>
@@ -2288,14 +2384,14 @@
         <div class="modal-body">
           <input type="hidden" id="fSubjectId" value="" />
           <div class="form-group">
-            <label class="form-label">Parent Subject (For unlimited nested depth)</label>
+            <label class="form-label">Parent Subject (For nested depth)</label>
             <select class="form-control" id="fSubjectParentId">
               <option value="">[None - Top Level Root Subject]</option>
             </select>
           </div>
           <div class="form-group">
             <label class="form-label">Subject Name <span class="req">*</span></label>
-            <input type="text" class="form-control" id="fSubjectName" placeholder="e.g. Social Science, History, Ancient History..." required />
+            <input type="text" class="form-control" id="fSubjectName" placeholder="e.g. Physics, History, Botany..." required />
           </div>
           <div class="form-group">
             <label class="form-label">Description</label>
@@ -2469,18 +2565,15 @@
       supportTickets: {},
       userEntitlements: {},
       userProfiles: {},
+      affiliateProducts: {},
+      affiliateUploadPayments: {},
       currentSubjectNav: null,
       qaUrlsList: [],
-      currentDashboardScope: 'live',
       activeInvestigatingUid: null,
       discoveredUsers: {},
-      dualGateway: {
-        backendMode: 'server',
-        environmentMode: 'test',
+      liveGateway: {
         backendStatus: 'checking',
-        lastConnectionCheck: null,
-        sessionDirectTestSecret: '',
-        sessionDirectLiveSecret: ''
+        lastConnectionCheck: null
       },
       charts: {
         revenue: null,
@@ -2534,7 +2627,9 @@
        5. VIEW NAVIGATION
     ---------------------------------------------------- */
     const viewMetadata = {
-      'dashboard': ['Dashboard Overview', 'Real-time marketplace telemetry and sales management'],
+      'dashboard': ['Dashboard Overview', 'Real-time marketplace telemetry, live revenue, and affiliate management'],
+      'affiliate-products': ['Affiliate Products Management', 'Approve user listings, configure prices, discount %, and unique affiliate links'],
+      'affiliate-fees': ['₹19 Upload Fee Payments Ledger', 'Audit user upload fee transactions and single-submission limits'],
       'support-center': ['Support Center & Tickets', 'Resolve student complaints, examine Payment IDs, and reply in real time.'],
       'user-management': ['User Management & Access Control', 'Search by UID, investigate payment discrepancies, and manage download access.'],
       'classes': ['Academic Classes', 'Top-level educational standards (Class 10, 11, 12)'],
@@ -2544,8 +2639,8 @@
       'upload-paper': ['Upload Question Paper', 'Set dynamic INR prices and organize Question Answer image URLs'],
       'all-papers': ['All Question Papers', 'Edit catalog, pricing, thumbnail URL, and QA image URLs'],
       'purchases': ['Purchases & Entitlements', 'Verified customer access ledger'],
-      'razorpay': ['Razorpay Dual Mode Control', 'Manage Server Mode (Backend ON) vs Direct Mode (Backend OFF)'],
-      'sales-reports': ['Sales & Revenue Management', 'Comprehensive financial audit with Live vs Test separation and refund adjustments'],
+      'razorpay': ['Razorpay Live Gateway Control', 'Strict Live production gateway and Cloudflare Worker sync'],
+      'sales-reports': ['Sales & Revenue Management', 'Comprehensive financial audit with real live captured revenue and refund adjustments'],
       'promotions': ['Promotional Banners', 'Manage user panel banners and sliders'],
       'settings': ['Platform Settings', 'Global platform branding, contact info, support email, timing and legal policies'],
       'activity-logs': ['Activity Logs', 'Audit trails of administrator operations']
@@ -2675,6 +2770,20 @@
         appState.activityLogs = snap.val() || {};
         renderActivityLogsTable();
       }, handleRtdbError);
+
+      // Affiliate Products Listener
+      db.ref('affiliateProducts').on('value', snap => {
+        appState.affiliateProducts = snap.val() || {};
+        renderAffiliateProductsTable();
+        computeDashboardMetrics();
+      }, handleRtdbError);
+
+      // Affiliate Upload Payments Listener (₹19 Fee)
+      db.ref('affiliateUploadPayments').on('value', snap => {
+        appState.affiliateUploadPayments = snap.val() || {};
+        renderAffiliateFeesTable();
+        rebuildDiscoveredUsers();
+      }, handleRtdbError);
     }
 
     function handleRtdbError(err) {
@@ -2691,6 +2800,8 @@
       renderPurchasesTable();
       renderTransactionsTable();
       renderSupportStatsAndTable();
+      renderAffiliateProductsTable();
+      renderAffiliateFeesTable();
       rebuildDiscoveredUsers();
       renderBannersTable();
       renderActivityLogsTable();
@@ -2699,7 +2810,7 @@
     }
 
     /* -------------------------------------------------------------------------
-       7. FINANCIAL ENGINE: DEDUPLICATION, REVENUE & SEPARATION CALCULATIONS
+       7. FINANCIAL ENGINE: DEDUPLICATION, REVENUE & LIVE PURITY
     ------------------------------------------------------------------------- */
     function getDeduplicatedTransactionMetrics(txMap) {
       const rawList = Object.entries(txMap || {}).map(([id, val]) => ({ id, ...val }));
@@ -2710,6 +2821,9 @@
       rawList.sort((a,b) => (a.timestamp || 0) - (b.timestamp || 0));
 
       rawList.forEach(t => {
+        // Exclude obsolete legacy test mode artifacts
+        if ((t.mode || '').toLowerCase() === 'test') return;
+
         const pId = t.paymentId ? String(t.paymentId).trim() : null;
         const oId = t.orderId ? String(t.orderId).trim() : null;
 
@@ -2727,12 +2841,6 @@
       let liveFailedCount = 0;
       let liveTotalOrders = 0;
 
-      let testGross = 0;
-      let testRefunds = 0;
-      let testSuccessCount = 0;
-      let testFailedCount = 0;
-      let testTotalOrders = 0;
-
       let todayLiveNet = 0;
       let monthLiveNet = 0;
 
@@ -2741,52 +2849,34 @@
       const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
 
       uniqueList.forEach(t => {
-        const mode = (t.mode || 'test').toLowerCase();
         const status = (t.status || 'pending').toLowerCase();
         const refundStatus = (t.refundStatus || '').toLowerCase();
         const isServerVerified = !!t.backendVerified;
         const amt = Number(t.amount) || 0;
         const time = Number(t.timestamp || t.date || 0);
 
-        if (mode === 'live') {
-          liveTotalOrders++;
-          if (status === 'successful' && isServerVerified) {
-            liveGross += amt;
-            liveSuccessCount++;
+        liveTotalOrders++;
+        if (status === 'successful' && isServerVerified) {
+          liveGross += amt;
+          liveSuccessCount++;
 
-            let netItem = amt;
-            if (refundStatus === 'refunded') {
-              liveRefunds += amt;
-              netItem = 0;
-            }
-
-            if (time >= startOfToday) todayLiveNet += netItem;
-            if (time >= startOfMonth) monthLiveNet += netItem;
-          } else if (status === 'refunded' && isServerVerified) {
-            liveGross += amt;
+          let netItem = amt;
+          if (refundStatus === 'refunded') {
             liveRefunds += amt;
-          } else if (status === 'failed') {
-            liveFailedCount++;
+            netItem = 0;
           }
-        } else if (mode === 'test') {
-          testTotalOrders++;
-          if (status === 'successful') {
-            testGross += amt;
-            testSuccessCount++;
-            if (refundStatus === 'refunded') {
-              testRefunds += amt;
-            }
-          } else if (status === 'refunded') {
-            testGross += amt;
-            testRefunds += amt;
-          } else if (status === 'failed') {
-            testFailedCount++;
-          }
+
+          if (time >= startOfToday) todayLiveNet += netItem;
+          if (time >= startOfMonth) monthLiveNet += netItem;
+        } else if (status === 'refunded' && isServerVerified) {
+          liveGross += amt;
+          liveRefunds += amt;
+        } else if (status === 'failed') {
+          liveFailedCount++;
         }
       });
 
       const liveNet = Math.max(0, liveGross - liveRefunds);
-      const testNet = Math.max(0, testGross - testRefunds);
 
       return {
         uniqueList: uniqueList.reverse(),
@@ -2798,12 +2888,6 @@
         liveSuccessCount,
         liveFailedCount,
         liveTotalOrders,
-        testGross,
-        testRefunds,
-        testNet,
-        testSuccessCount,
-        testFailedCount,
-        testTotalOrders,
         totalOrdersLogged: uniqueList.length
       };
     }
@@ -2811,32 +2895,15 @@
     /* ----------------------------------------------------
        8. DASHBOARD TELEMETRY & CHARTS
     ---------------------------------------------------- */
-    function switchDashboardViewScope(scope) {
-      appState.currentDashboardScope = scope;
-      const btnLive = document.getElementById('tabLiveDash');
-      const btnTest = document.getElementById('tabTestDash');
-      const liveBox = document.getElementById('dashLiveScopeContainer');
-      const testBox = document.getElementById('dashTestScopeContainer');
-
-      if (scope === 'live') {
-        btnLive.className = 'scope-tab-btn active live';
-        btnTest.className = 'scope-tab-btn test';
-        liveBox.style.display = 'block';
-        testBox.style.display = 'none';
-      } else {
-        btnLive.className = 'scope-tab-btn live';
-        btnTest.className = 'scope-tab-btn active test';
-        liveBox.style.display = 'none';
-        testBox.style.display = 'block';
-      }
-    }
-
     function computeDashboardMetrics() {
       const prods = Object.values(appState.products || {});
       const purchases = Object.values(appState.purchases || {});
+      const affProds = Object.values(appState.affiliateProducts || {});
       
       document.getElementById('dashTotalProducts').innerText = prods.length;
       document.getElementById('badgePaperCount').innerText = prods.length;
+
+      document.getElementById('dashTotalAffiliateProducts').innerText = affProds.length;
 
       const cCount = Object.keys(appState.classes || {}).length;
       document.getElementById('badgeClassCount').innerText = cCount;
@@ -2850,33 +2917,32 @@
       document.getElementById('dashLiveSuccessCount').innerText = fin.liveSuccessCount;
       document.getElementById('dashLiveRefunds').innerHTML = `&#8377;${fin.liveRefunds.toLocaleString('en-IN')}`;
       document.getElementById('dashLiveFailedCount').innerText = fin.liveFailedCount;
-      document.getElementById('dashLiveTotalOrders').innerText = fin.liveTotalOrders;
-
-      // TEST METRICS (Isolated)
-      document.getElementById('dashTestRevenue').innerHTML = `&#8377;${fin.testNet.toLocaleString('en-IN')}`;
-      document.getElementById('dashTestSuccessCount').innerText = fin.testSuccessCount;
-      document.getElementById('dashTestFailedCount').innerText = fin.testFailedCount;
-      document.getElementById('dashTestTotalOrders').innerText = fin.testTotalOrders;
 
       updateDashboardTelemetryStrip(fin.uniqueList);
 
-      // Recent Uploads
-      const recentProds = [...prods].sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
-      const recentUploadsBody = document.getElementById('dashRecentUploadsBody');
-      if (recentProds.length) {
-        recentUploadsBody.innerHTML = recentProds.map(p => {
-          const cls = appState.classes[p.classId] ? appState.classes[p.classId].name : '—';
+      // Latest Affiliate Submissions on Dashboard
+      const recentAff = [...affProds].sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
+      const recentAffBody = document.getElementById('dashRecentAffiliateBody');
+      if (recentAff.length) {
+        recentAffBody.innerHTML = recentAff.map(item => {
+          let stBadge = 'badge-pending';
+          if (item.status === 'approved') stBadge = 'badge-approved';
+          if (item.status === 'rejected') stBadge = 'badge-rejected';
           return `
             <tr>
-              <td style="font-weight:700; color:#FFF;">${escapeHtml(p.title || 'Untitled')}</td>
-              <td>${escapeHtml(cls)}</td>
-              <td style="font-family:'JetBrains Mono'; font-weight:700;">&#8377;${Number(p.price || 0).toLocaleString('en-IN')}</td>
-              <td><span class="status-badge ${p.status === 'published' ? 'badge-published' : 'badge-draft'}">${p.status || 'draft'}</span></td>
+              <td>
+                <img src="${escapeHtml(item.imageUrl || '')}" style="width:36px; height:36px; object-fit:contain; background:var(--surface-input); border-radius:var(--radius-sm); border:1px solid var(--border-subtle);" alt="" />
+              </td>
+              <td style="font-weight:700; color:#FFF; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(item.title || 'Untitled')}
+              </td>
+              <td style="font-family:'JetBrains Mono'; font-weight:700; color:var(--emerald-500);">&#8377;${Number(item.discountedPrice || 0).toLocaleString('en-IN')}</td>
+              <td><span class="status-badge ${stBadge}">${(item.status || 'pending').toUpperCase()}</span></td>
             </tr>
           `;
         }).join('');
       } else {
-        recentUploadsBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-dim);">No papers cataloged</td></tr>`;
+        recentAffBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-dim);">No affiliate products submitted yet</td></tr>`;
       }
 
       // Recent Purchases
@@ -2886,12 +2952,11 @@
         recentPurchasesBody.innerHTML = recentPurchases.map(pc => {
           const prod = appState.products[pc.productId] || {};
           const time = pc.timestamp ? new Date(pc.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Recent';
-          const isLive = (pc.mode || '').toLowerCase() === 'live';
           return `
             <tr>
               <td style="font-weight:700; color:#FFF;">${escapeHtml(prod.title || pc.productTitle || 'Paper')}</td>
               <td style="font-family:'JetBrains Mono'; font-weight:700;">&#8377;${Number(pc.amount || 0).toLocaleString('en-IN')}</td>
-              <td><span class="status-badge ${isLive ? 'badge-live' : 'badge-test'}">${isLive ? 'LIVE' : 'TEST'}</span></td>
+              <td><span class="status-badge badge-published">Verified</span></td>
               <td style="color:var(--text-muted); font-size:0.75rem;">${time}</td>
             </tr>
           `;
@@ -2905,25 +2970,12 @@
 
     function updateDashboardTelemetryStrip(uniqueTxs) {
       const rzp = appState.settings.razorpay || {};
-      const backendMode = rzp.backendMode || 'server';
-      const envMode = (rzp.mode || 'test').toLowerCase();
-      const status = (rzp.status || 'disabled').toLowerCase();
-
-      const modeBadge = document.getElementById('telemetryModeBadge');
-      if (backendMode === 'server') {
-        modeBadge.className = 'status-badge badge-active';
-        modeBadge.innerHTML = '<i class="fa-solid fa-server"></i> Server Mode (Backend ON)';
-      } else {
-        modeBadge.className = 'status-badge badge-test';
-        modeBadge.innerHTML = '<i class="fa-solid fa-bolt"></i> Direct Mode (Backend OFF)';
-      }
+      const status = (rzp.status || 'active').toLowerCase();
 
       const bStatusEl = document.getElementById('telemetryBackendStatus');
-      if (backendMode === 'direct') {
-        bStatusEl.innerHTML = '<span class="status-badge badge-draft">Bypassed (Direct Client)</span>';
-      } else if (appState.dualGateway.backendStatus === 'connected') {
+      if (appState.liveGateway.backendStatus === 'connected') {
         bStatusEl.innerHTML = '<span class="status-badge badge-published"><i class="fa-solid fa-circle-check"></i> Connected</span>';
-      } else if (appState.dualGateway.backendStatus === 'offline') {
+      } else if (appState.liveGateway.backendStatus === 'offline') {
         bStatusEl.innerHTML = '<span class="status-badge badge-failed"><i class="fa-solid fa-circle-xmark"></i> Offline</span>';
       } else {
         bStatusEl.innerHTML = '<span class="status-badge badge-draft">Awaiting Ping</span>';
@@ -2931,24 +2983,9 @@
 
       const rzpStatusEl = document.getElementById('telemetryRzpStatus');
       if (status === 'active') {
-        rzpStatusEl.innerHTML = '<span class="status-badge badge-published">Active & Ready</span>';
+        rzpStatusEl.innerHTML = '<span class="status-badge badge-published">Active Live</span>';
       } else {
         rzpStatusEl.innerHTML = '<span class="status-badge badge-failed">Disabled</span>';
-      }
-
-      const envEl = document.getElementById('telemetryEnvText');
-      if (envMode === 'live') {
-        envEl.innerHTML = '<span class="status-badge badge-live"><i class="fa-solid fa-circle-dot"></i> LIVE Production</span>';
-      } else {
-        envEl.innerHTML = '<span class="status-badge badge-test"><i class="fa-solid fa-vial"></i> TEST Sandbox</span>';
-      }
-
-      const checkTextEl = document.getElementById('telemetryLastCheckText');
-      const lastCheck = rzp.lastConnectionCheck || appState.dualGateway.lastConnectionCheck;
-      if (lastCheck) {
-        checkTextEl.innerText = new Date(lastCheck).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      } else {
-        checkTextEl.innerText = 'Never tested';
       }
 
       const lastPayEl = document.getElementById('telemetryLastPaymentText');
@@ -2956,13 +2993,12 @@
         const latest = uniqueTxs[0];
         const isSuccess = (latest.status || '').toLowerCase() === 'successful';
         const isRefund = (latest.status || '').toLowerCase() === 'refunded' || (latest.refundStatus || '').toLowerCase() === 'refunded';
-        const isLive = (latest.mode || '').toLowerCase() === 'live';
         let stClass = isSuccess ? 'badge-published' : 'badge-failed';
         if (isRefund) stClass = 'badge-refunded';
 
         lastPayEl.innerHTML = `
-          <span class="status-badge ${stClass}">${isRefund ? 'Refunded' : (latest.status || 'Unknown')}</span>
-          <span style="font-size:0.75rem; color:var(--text-muted);">&#8377;${latest.amount || 0} (${isLive ? 'LIVE' : 'TEST'})</span>
+          <span class="status-badge ${stClass}">${isRefund ? 'Refunded' : (latest.status || 'Live')}</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">&#8377;${latest.amount || 0}</span>
         `;
       } else {
         lastPayEl.innerHTML = '<span style="color:var(--text-dim); font-size:0.8rem;">No transactions</span>';
@@ -2976,10 +3012,10 @@
         appState.charts.paymentSplit = new Chart(pieEl, {
           type: 'doughnut',
           data: {
-            labels: ['Live Net Captured', 'Live Refund Deductions', 'Test Sandbox', 'Failed / Declined'],
+            labels: ['Live Net Captured', 'Live Refund Deductions', 'Declines / Failures'],
             datasets: [{
-              data: [fin.liveNet, fin.liveRefunds, fin.testNet, fin.liveFailedCount + fin.testFailedCount],
-              backgroundColor: ['#10B981', '#8B5CF6', '#F59E0B', '#EF4444'],
+              data: [fin.liveNet, fin.liveRefunds, fin.liveFailedCount],
+              backgroundColor: ['#10B981', '#8B5CF6', '#EF4444'],
               borderWidth: 0
             }]
           },
@@ -3011,12 +3047,11 @@
           let sumNet = 0;
 
           uniqueTxs.forEach(t => {
-            const mode = (t.mode || '').toLowerCase();
             const status = (t.status || '').toLowerCase();
             const isRefund = (t.refundStatus || '').toLowerCase() === 'refunded' || status === 'refunded';
             const time = Number(t.timestamp || t.date || 0);
 
-            if (mode === 'live' && t.backendVerified && time >= start && time < end) {
+            if (t.backendVerified && time >= start && time < end) {
               if (status === 'successful' && !isRefund) {
                 sumNet += Number(t.amount || 0);
               }
@@ -3050,7 +3085,489 @@
     }
 
     /* -------------------------------------------------------------------------
-       FEATURE 1 & 2: SUPPORT CENTER DASHBOARD & ACTIONS (REAL DATA)
+       AFFILIATE MARKETPLACE SYSTEM (CORE FEATURE B, C, D, E, F, G)
+    ------------------------------------------------------------------------- */
+    function isValidHttpUrl(string) {
+      let url;
+      try { url = new URL(string); } catch (_) { return false; }
+      return url.protocol === "http:" || url.protocol === "https:";
+    }
+
+    function calculateAffiliateDiscount() {
+      const orig = parseFloat(document.getElementById('fAffOriginalPrice').value);
+      const disc = parseFloat(document.getElementById('fAffDiscountedPrice').value);
+      const percentEl = document.getElementById('fAffDiscountPercent');
+
+      if (!isNaN(orig) && !isNaN(disc) && orig > 0) {
+        if (disc > orig) {
+          percentEl.value = 'Invalid (Discounted > Original)';
+          percentEl.style.color = 'var(--rose-500)';
+          return false;
+        }
+        const pct = Math.round(((orig - disc) / orig) * 100);
+        percentEl.value = `${pct}% OFF`;
+        percentEl.style.color = 'var(--emerald-500)';
+        return pct;
+      }
+      percentEl.value = '0%';
+      percentEl.style.color = 'var(--text-muted)';
+      return 0;
+    }
+
+    function updateAffiliateImgPreview() {
+      const url = document.getElementById('fAffImgUrl').value.trim();
+      const img = document.getElementById('affImgPreview');
+      const ph = document.getElementById('affImgPlaceholder');
+
+      if (!url) {
+        img.src = ''; img.style.display = 'none'; ph.style.display = 'block';
+        ph.innerHTML = '<i class="fa-solid fa-image" style="font-size:1.8rem; margin-bottom:6px; display:block; color:var(--navy-600);"></i>इमेज का प्रिव्यू यहाँ दिखाई देगा';
+        return;
+      }
+
+      // Reject HTML embed or snippet tags
+      if (url.includes('<') || url.includes('>') || url.includes('href=') || url.includes('<img')) {
+        img.src = ''; img.style.display = 'none'; ph.style.display = 'block';
+        ph.innerHTML = '<span style="color:var(--rose-500);"><i class="fa-solid fa-triangle-exclamation"></i><br>केवल Direct Image URL डालें! HTML Embed Code अस्वीकार्य है।</span>';
+        return;
+      }
+
+      if (!isValidHttpUrl(url)) {
+        img.src = ''; img.style.display = 'none'; ph.style.display = 'block';
+        ph.innerHTML = '<span style="color:var(--rose-500);"><i class="fa-solid fa-triangle-exclamation"></i><br>अमान्य URL! (https://... डायरेक्ट लिंक का उपयोग करें)</span>';
+        return;
+      }
+
+      ph.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><br>लोड हो रहा है...';
+      img.src = url;
+    }
+
+    function onAffImgLoaded() {
+      const img = document.getElementById('affImgPreview');
+      const ph = document.getElementById('affImgPlaceholder');
+      img.style.display = 'block';
+      ph.style.display = 'none';
+    }
+
+    function onAffImgError() {
+      const img = document.getElementById('affImgPreview');
+      const ph = document.getElementById('affImgPlaceholder');
+      img.style.display = 'none';
+      ph.style.display = 'block';
+      ph.innerHTML = '<span style="color:var(--rose-500);"><i class="fa-solid fa-circle-xmark"></i><br>इमेज लोड करने में विफल! URL दोबारा जाँचें।</span>';
+    }
+
+    function openAffiliateProductModal(item = null) {
+      document.getElementById('formAffiliateProduct').reset();
+      document.getElementById('fAffId').value = item ? item.id : '';
+      document.getElementById('fAffOwnerUid').value = item ? (item.ownerUid || 'ADMIN') : 'ADMIN';
+      document.getElementById('fAffPaymentId').value = item ? (item.paymentId || 'ADMIN_FREE') : 'ADMIN_FREE';
+      document.getElementById('fAffTitle').value = item ? item.title : '';
+      document.getElementById('fAffDesc').value = item ? (item.description || '') : '';
+      document.getElementById('fAffOriginalPrice').value = item ? item.originalPrice : '';
+      document.getElementById('fAffDiscountedPrice').value = item ? item.discountedPrice : '';
+      document.getElementById('fAffImgUrl').value = item ? item.imageUrl : '';
+      document.getElementById('fAffLink').value = item ? item.affiliateLink : '';
+      document.getElementById('fAffStatus').value = item ? item.status : 'approved';
+      document.getElementById('fAffActive').checked = item ? (item.active !== false) : true;
+
+      document.getElementById('affiliateModalHead').innerHTML = item ? 
+        '<i class="fa-solid fa-pen-to-square"></i> Edit Affiliate Product' : 
+        '<i class="fa-solid fa-store"></i> Add Affiliate Product (Admin ₹0)';
+
+      updateAffiliateImgPreview();
+      calculateAffiliateDiscount();
+      openModal('modalAffiliateProduct');
+    }
+
+    function editAffiliateProduct(id) {
+      const item = appState.affiliateProducts[id];
+      if (item) openAffiliateProductModal({ id, ...item });
+    }
+
+    async function handleAffiliateProductSubmit(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('fAffTitle').value.trim();
+      const desc = document.getElementById('fAffDesc').value.trim();
+      const imgUrl = document.getElementById('fAffImgUrl').value.trim();
+      const affLink = document.getElementById('fAffLink').value.trim();
+      const origPrice = parseFloat(document.getElementById('fAffOriginalPrice').value);
+      const discPrice = parseFloat(document.getElementById('fAffDiscountedPrice').value);
+      const status = document.getElementById('fAffStatus').value;
+      const active = document.getElementById('fAffActive').checked;
+      const existingId = document.getElementById('fAffId').value;
+      const ownerUid = document.getElementById('fAffOwnerUid').value || 'ADMIN';
+      const paymentId = document.getElementById('fAffPaymentId').value || 'ADMIN_FREE';
+
+      // Validations
+      if (!title || !imgUrl || !affLink) {
+        pushToast('कृपया सभी अनिवार्य फ़ील्ड्स (Title, Image URL, Affiliate Link) भरें।', 'error');
+        return;
+      }
+
+      if (imgUrl.includes('<') || imgUrl.includes('>')) {
+        pushToast('केवल Direct Image URL डालें! HTML Embed Code मान्य नहीं है।', 'error');
+        return;
+      }
+
+      if (!isValidHttpUrl(imgUrl)) {
+        pushToast('इमेज URL मान्य HTTP/HTTPS लिंक होना चाहिए।', 'error');
+        return;
+      }
+
+      if (!isValidHttpUrl(affLink)) {
+        pushToast('Affiliate Link मान्य HTTP/HTTPS URL होना अनिवार्य है।', 'error');
+        return;
+      }
+
+      if (isNaN(origPrice) || origPrice <= 0) {
+        pushToast('Original Price शून्य से अधिक मान्य संख्या होनी चाहिए।', 'error');
+        return;
+      }
+
+      if (isNaN(discPrice) || discPrice < 0) {
+        pushToast('Discounted Price नकारात्मक (negative) नहीं हो सकती।', 'error');
+        return;
+      }
+
+      if (discPrice > origPrice) {
+        pushToast('Discounted Price, Original Price से अधिक नहीं हो सकती।', 'error');
+        return;
+      }
+
+      const discountPercentage = Math.round(((origPrice - discPrice) / origPrice) * 100);
+      const prodId = existingId || db.ref('affiliateProducts').push().key;
+
+      const payload = {
+        id: prodId,
+        title: title,
+        description: desc,
+        imageUrl: imgUrl,
+        affiliateLink: affLink,
+        originalPrice: origPrice,
+        discountedPrice: discPrice,
+        discountPercentage: discountPercentage,
+        status: status,
+        active: active,
+        ownerUid: ownerUid,
+        paymentId: paymentId,
+        uploadFeeAmount: (ownerUid === 'ADMIN') ? 0 : 19,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP
+      };
+
+      if (!existingId) {
+        payload.createdAt = firebase.database.ServerValue.TIMESTAMP;
+      }
+
+      const btn = document.getElementById('btnSaveAffiliate');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+      try {
+        await db.ref(`affiliateProducts/${prodId}`).set(payload);
+        pushToast(`Affiliate Product "${title}" सफलतापूर्वक सेव हुआ!`, 'success');
+        recordActivity('SAVE_AFFILIATE_PRODUCT', 'Affiliate', `Saved product ${title} with ${discountPercentage}% discount`);
+        closeModal('modalAffiliateProduct');
+      } catch (err) {
+        console.error("Affiliate Save Error:", err);
+        pushToast(`Error: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Save Product';
+      }
+    }
+
+    function renderAffiliateProductsTable() {
+      const tbody = document.getElementById('affiliateProductsTableBody');
+      const search = (document.getElementById('affSearchInput').value || '').toLowerCase().trim();
+      const statusFilter = (document.getElementById('affStatusFilter').value || '').toLowerCase().trim();
+      const activeFilter = (document.getElementById('affActiveFilter').value || '').toLowerCase().trim();
+
+      const list = Object.entries(appState.affiliateProducts || {}).map(([id, val]) => ({ id, ...val }));
+
+      let pending = 0;
+      let approved = 0;
+      let rejected = 0;
+
+      list.forEach(item => {
+        const s = (item.status || 'pending').toLowerCase();
+        if (s === 'pending') pending++;
+        else if (s === 'approved') approved++;
+        else if (s === 'rejected') rejected++;
+      });
+
+      document.getElementById('affStatTotal').innerText = list.length;
+      document.getElementById('affStatPending').innerText = pending;
+      document.getElementById('affStatApproved').innerText = approved;
+      document.getElementById('affStatRejected').innerText = rejected;
+
+      const badgePendingAffiliate = document.getElementById('badgePendingAffiliate');
+      badgePendingAffiliate.innerText = pending;
+      badgePendingAffiliate.style.display = pending > 0 ? 'inline-block' : 'none';
+
+      document.getElementById('dashPendingAffiliateBadge').innerText = `${pending} Pending`;
+
+      let filtered = list;
+      if (search) {
+        filtered = filtered.filter(item => 
+          (item.title || '').toLowerCase().includes(search) ||
+          (item.id || '').toLowerCase().includes(search) ||
+          (item.ownerUid || '').toLowerCase().includes(search) ||
+          (item.affiliateLink || '').toLowerCase().includes(search)
+        );
+      }
+
+      if (statusFilter) {
+        filtered = filtered.filter(item => (item.status || 'pending').toLowerCase() === statusFilter);
+      }
+
+      if (activeFilter) {
+        if (activeFilter === 'active') filtered = filtered.filter(item => item.active !== false);
+        else filtered = filtered.filter(item => item.active === false);
+      }
+
+      filtered.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-dim);">No affiliate products found matching criteria</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '—';
+        const st = (item.status || 'pending').toLowerCase();
+        const isActive = item.active !== false;
+
+        let stBadge = 'badge-pending';
+        if (st === 'approved') stBadge = 'badge-approved';
+        if (st === 'rejected') stBadge = 'badge-rejected';
+
+        const isUserUpload = item.ownerUid && item.ownerUid !== 'ADMIN';
+
+        return `
+          <tr>
+            <td>
+              <div style="width:52px; height:52px; background:var(--surface-input); border-radius:var(--radius-sm); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:pointer;" onclick="viewFullQaImage('${escapeHtml(item.imageUrl)}', '${escapeHtml(item.title)}')">
+                <img src="${escapeHtml(item.imageUrl)}" style="max-width:100%; max-height:100%; object-fit:contain;" alt="" />
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:700; color:#FFF; max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(item.title)}
+              </div>
+              <div style="font-size:0.72rem; color:var(--text-muted); max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(item.description || 'No description')}
+              </div>
+            </td>
+            <td>
+              <div style="font-family:'JetBrains Mono'; font-weight:700; color:var(--emerald-500);">&#8377;${Number(item.discountedPrice || 0).toLocaleString('en-IN')}</div>
+              <div style="font-size:0.72rem; text-decoration:line-through; color:var(--text-dim);">&#8377;${Number(item.originalPrice || 0).toLocaleString('en-IN')}</div>
+              <span class="status-badge badge-published" style="font-size:0.65rem; padding:1px 6px;">${item.discountPercentage || 0}% OFF</span>
+            </td>
+            <td>
+              <a href="${escapeHtml(item.affiliateLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="font-size:0.72rem; padding:4px 8px;">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link
+              </a>
+            </td>
+            <td>
+              ${isUserUpload ? `
+                <code style="cursor:pointer; color:var(--electric-cyan);" onclick="quickInvestigateUid('${escapeHtml(item.ownerUid)}')">
+                  <i class="fa-solid fa-user"></i> ${escapeHtml(item.ownerUid.substring(0,8))}...
+                </code>
+                <span class="status-badge badge-active" style="display:block; font-size:0.62rem; margin-top:3px;">₹19 Paid</span>
+              ` : `
+                <span class="status-badge badge-published"><i class="fa-solid fa-shield"></i> Admin (₹0)</span>
+              `}
+            </td>
+            <td><span class="status-badge ${stBadge}">${st.toUpperCase()}</span></td>
+            <td>
+              <span class="status-badge ${isActive ? 'badge-published' : 'badge-failed'}">
+                ${isActive ? 'Active' : 'Inactive'}
+              </span>
+            </td>
+            <td style="font-size:0.75rem; color:var(--text-muted);">${dateStr}</td>
+            <td>
+              <div class="action-icons-wrap">
+                ${st !== 'approved' ? `
+                  <button class="action-icon success" title="Approve Product" onclick="setAffiliateApprovalState('${item.id}', 'approved')">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                ` : ''}
+                ${st !== 'rejected' ? `
+                  <button class="action-icon danger" title="Reject Product" onclick="setAffiliateApprovalState('${item.id}', 'rejected')">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                ` : ''}
+                <button class="action-icon" title="Toggle Active / Inactive" onclick="toggleAffiliateActiveState('${item.id}')">
+                  <i class="fa-solid ${isActive ? 'fa-toggle-on' : 'fa-toggle-off'}"></i>
+                </button>
+                <button class="action-icon" title="Edit Product" onclick="editAffiliateProduct('${item.id}')">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button class="action-icon danger" title="Delete Product" onclick="confirmDeleteAffiliateProduct('${item.id}')">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setAffiliateApprovalState(id, nextStatus) {
+      const item = appState.affiliateProducts[id];
+      if (!item) return;
+
+      db.ref(`affiliateProducts/${id}`).update({
+        status: nextStatus,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP
+      })
+      .then(() => {
+        pushToast(`Affiliate Product "${item.title}" status: ${nextStatus.toUpperCase()}!`, 'success');
+        recordActivity('AFFILIATE_APPROVAL', 'Affiliate', `Set status of product ${item.title} to ${nextStatus}`);
+      })
+      .catch(err => pushToast(err.message, 'error'));
+    }
+
+    function toggleAffiliateActiveState(id) {
+      const item = appState.affiliateProducts[id];
+      if (!item) return;
+      const nextActive = (item.active === false);
+
+      db.ref(`affiliateProducts/${id}`).update({
+        active: nextActive,
+        updatedAt: firebase.database.ServerValue.TIMESTAMP
+      })
+      .then(() => {
+        pushToast(`Listing visibility: ${nextActive ? 'Active' : 'Inactive'}`, 'info');
+        recordActivity('AFFILIATE_VISIBILITY', 'Affiliate', `Set active state of ${item.title} to ${nextActive}`);
+      })
+      .catch(err => pushToast(err.message, 'error'));
+    }
+
+    function confirmDeleteAffiliateProduct(id) {
+      const item = appState.affiliateProducts[id];
+      if (!item) return;
+
+      openDeleteConfirmModal(`Permanently delete affiliate product <strong>"${escapeHtml(item.title)}"</strong>?`, () => {
+        db.ref(`affiliateProducts/${id}`).remove()
+          .then(() => {
+            pushToast('Affiliate product removed', 'success');
+            recordActivity('DELETE_AFFILIATE_PRODUCT', 'Affiliate', `Deleted product ${item.title}`);
+            closeModal('modalConfirmDelete');
+          })
+          .catch(err => pushToast(err.message, 'error'));
+      });
+    }
+
+    function resetAffiliateFilters() {
+      document.getElementById('affSearchInput').value = '';
+      document.getElementById('affStatusFilter').value = '';
+      document.getElementById('affActiveFilter').value = '';
+      renderAffiliateProductsTable();
+    }
+
+    /* -------------------------------------------------------------------------
+       ₹19 USER UPLOAD FEES MANAGEMENT (FEATURE F)
+    ------------------------------------------------------------------------- */
+    function renderAffiliateFeesTable() {
+      const tbody = document.getElementById('affiliateFeesTableBody');
+      const search = (document.getElementById('affFeeSearchInput').value || '').toLowerCase().trim();
+      const statusFilter = (document.getElementById('affFeeStatusFilter').value || '').toLowerCase().trim();
+
+      const list = Object.entries(appState.affiliateUploadPayments || {}).map(([id, val]) => ({ id, ...val }));
+
+      let verifiedRev = 0;
+      let verifiedCount = 0;
+      let failedCount = 0;
+
+      list.forEach(tx => {
+        const s = (tx.status || 'pending').toLowerCase();
+        if (s === 'successful' && tx.backendVerified) {
+          verifiedRev += Number(tx.amount || 19);
+          verifiedCount++;
+        } else if (s === 'failed') {
+          failedCount++;
+        }
+      });
+
+      document.getElementById('affFeeTotalRevenue').innerHTML = `&#8377;${verifiedRev.toLocaleString('en-IN')}`;
+      document.getElementById('affFeeVerifiedCount').innerText = verifiedCount;
+      document.getElementById('affFeeFailedCount').innerText = failedCount;
+
+      const badgeFees = document.getElementById('badgeAffiliateFeesCount');
+      if (badgeFees) badgeFees.innerText = verifiedCount;
+
+      let filtered = list;
+      if (search) {
+        filtered = filtered.filter(tx => 
+          (tx.id || '').toLowerCase().includes(search) ||
+          (tx.paymentId || '').toLowerCase().includes(search) ||
+          (tx.orderId || '').toLowerCase().includes(search) ||
+          (tx.userUid || tx.customerUid || '').toLowerCase().includes(search) ||
+          (tx.productId || '').toLowerCase().includes(search)
+        );
+      }
+
+      if (statusFilter) {
+        filtered = filtered.filter(tx => (tx.status || 'pending').toLowerCase() === statusFilter);
+      }
+
+      filtered.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No upload fee payment records found</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(tx => {
+        const dateStr = tx.timestamp ? new Date(tx.timestamp).toLocaleString('en-IN') : '—';
+        const isSuccess = (tx.status || '').toLowerCase() === 'successful';
+        const isVerified = isSuccess && !!tx.backendVerified;
+        const uid = tx.userUid || tx.customerUid || 'Unknown User';
+        const linkedProdId = tx.productId || tx.linkedProductId || 'Not Linked Yet';
+        const quotaUsed = !!tx.quotaConsumed;
+
+        return `
+          <tr>
+            <td style="font-size:0.74rem; color:var(--text-muted);">${dateStr}</td>
+            <td><code>${escapeHtml(tx.paymentId || tx.id)}</code></td>
+            <td><code>${escapeHtml(tx.orderId || '—')}</code></td>
+            <td>
+              <code style="cursor:pointer; color:var(--electric-cyan);" onclick="quickInvestigateUid('${escapeHtml(uid)}')">
+                ${escapeHtml(uid)}
+              </code>
+            </td>
+            <td style="font-family:'JetBrains Mono'; font-weight:700; color:var(--emerald-500);">&#8377;${Number(tx.amount || 19)}</td>
+            <td><code>${escapeHtml(linkedProdId)}</code></td>
+            <td>
+              <span class="status-badge ${isVerified ? 'badge-published' : (isSuccess ? 'badge-draft' : 'badge-failed')}">
+                ${isVerified ? '<i class="fa-solid fa-check-double"></i> Verified Live' : (isSuccess ? 'Unverified Callback' : 'Failed')}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge ${quotaUsed ? 'badge-failed' : 'badge-published'}">
+                ${quotaUsed ? 'Consumed (1/1)' : 'Available (0/1)'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportAffiliateFeesCsv() {
+      const list = Object.values(appState.affiliateUploadPayments || {});
+      if (!list.length) return pushToast('No fee records to export', 'warning');
+      let csv = 'Timestamp,Payment ID,Razorpay Order ID,User UID,Amount (INR),Linked Product ID,Status,Backend Verified,Quota Consumed\n';
+      list.forEach(tx => {
+        csv += `"${tx.timestamp ? new Date(tx.timestamp).toISOString() : ''}","${tx.paymentId || ''}","${tx.orderId || ''}","${tx.userUid || tx.customerUid || ''}",${tx.amount || 19},"${tx.productId || ''}","${tx.status || ''}",${!!tx.backendVerified},${!!tx.quotaConsumed}\n`;
+      });
+      triggerDownload(csv, `affiliate_upload_fees_${Date.now()}.csv`);
+    }
+
+    /* -------------------------------------------------------------------------
+       SUPPORT CENTER DASHBOARD & ACTIONS (REAL DATA)
     ------------------------------------------------------------------------- */
     function renderSupportStatsAndTable() {
       const ticketsMap = appState.supportTickets || {};
@@ -3078,8 +3595,7 @@
 
       const badgeEl = document.getElementById('badgePendingTickets');
       badgeEl.innerText = pending;
-      if (pending > 0) badgeEl.style.display = 'inline-block';
-      else badgeEl.style.display = 'none';
+      badgeEl.style.display = pending > 0 ? 'inline-block' : 'none';
 
       document.getElementById('dashPendingTicketsBadge').innerText = `${pending} Pending`;
 
@@ -3248,7 +3764,7 @@
 
             <div class="form-group" style="margin-bottom:12px;">
               <label class="form-label">Internal Admin Notes (Private — Not shown to user)</label>
-              <input type="text" class="form-control" id="actionTicketAdminNote" value="${escapeHtml(t.adminNotes || '')}" placeholder="e.g., Verified in Razorpay dashboard, webhook captured." />
+              <input type="text" class="form-control" id="actionTicketAdminNote" value="${escapeHtml(t.adminNotes || '')}" placeholder="e.g., Verified in Razorpay live dashboard." />
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -3326,12 +3842,11 @@
     }
 
     /* -------------------------------------------------------------------------
-       FEATURE 3, 4 & 5: USER MANAGEMENT, MULTI-FIELD DISCOVERY & INVESTIGATION
+       USER MANAGEMENT & ACCESS INVESTIGATION
     ------------------------------------------------------------------------- */
     function rebuildDiscoveredUsers() {
       const usersMap = {};
 
-      // 1. From User Profiles node
       Object.entries(appState.userProfiles || {}).forEach(([uid, u]) => {
         usersMap[uid] = {
           uid: uid,
@@ -3341,7 +3856,6 @@
         };
       });
 
-      // 2. From Purchases
       Object.values(appState.purchases || {}).forEach(p => {
         const uid = p.customerUid || p.customerId || p.userId;
         if (uid) {
@@ -3351,7 +3865,6 @@
         }
       });
 
-      // 3. From Transactions
       Object.values(appState.transactions || {}).forEach(t => {
         const uid = t.customerUid || t.customerId || t.userId;
         if (uid) {
@@ -3361,7 +3874,6 @@
         }
       });
 
-      // 4. From Support Tickets
       Object.values(appState.supportTickets || {}).forEach(ticket => {
         const uid = ticket.uid;
         if (uid) {
@@ -3374,7 +3886,13 @@
         }
       });
 
-      // 5. From Entitlements
+      Object.values(appState.affiliateUploadPayments || {}).forEach(tx => {
+        const uid = tx.userUid || tx.customerUid;
+        if (uid && !usersMap[uid]) {
+          usersMap[uid] = { uid: uid, name: 'Affiliate User (' + uid.substring(0,6) + ')', email: 'Not provided', createdAt: tx.timestamp };
+        }
+      });
+
       Object.keys(appState.userEntitlements || {}).forEach(uid => {
         if (!usersMap[uid]) {
           usersMap[uid] = { uid: uid, name: 'Student (' + uid.substring(0,6) + ')', email: 'Not provided', createdAt: null };
@@ -3386,7 +3904,6 @@
       const badge = document.getElementById('userCountBadge');
       if (badge) badge.innerText = count;
 
-      // Render pills for top 8 recent users
       const pillsContainer = document.getElementById('quickUserPillsContainer');
       if (pillsContainer) {
         if (!count) {
@@ -3407,7 +3924,7 @@
       const usersList = Object.values(appState.discoveredUsers || {});
 
       if (!usersList.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-dim);">No students discovered yet in transactions or purchases.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-dim);">No students discovered yet.</td></tr>`;
       } else {
         const fin = getDeduplicatedTransactionMetrics(appState.transactions);
         tbody.innerHTML = usersList.map(u => {
@@ -3415,7 +3932,7 @@
           let spent = 0;
           let successPurchases = 0;
           uTxs.forEach(t => {
-            if ((t.mode || '').toLowerCase() === 'live' && t.backendVerified && (t.status || '').toLowerCase() === 'successful' && (t.refundStatus || '').toLowerCase() !== 'refunded') {
+            if (t.backendVerified && (t.status || '').toLowerCase() === 'successful' && (t.refundStatus || '').toLowerCase() !== 'refunded') {
               spent += Number(t.amount || 0);
               successPurchases++;
             }
@@ -3440,7 +3957,6 @@
       openModal('modalUsersDirectory');
     }
 
-    /* Universal User Identifier Resolution (UID, Order ID, Payment ID, Email) */
     function searchUserByUid() {
       const input = (document.getElementById('userUidSearchInput').value || '').trim();
       if (!input) {
@@ -3451,7 +3967,6 @@
       let resolvedUid = null;
       const lowerInput = input.toLowerCase();
 
-      // 1. Check exact or lowercase UID match
       if (appState.discoveredUsers[input]) {
         resolvedUid = input;
       } else {
@@ -3459,7 +3974,6 @@
         if (directMatch) resolvedUid = directMatch;
       }
 
-      // 2. Check in Transactions (by Payment ID or Order ID)
       if (!resolvedUid) {
         const matchedTx = Object.values(appState.transactions || {}).find(t => 
           (t.paymentId && t.paymentId.toLowerCase() === lowerInput) ||
@@ -3471,7 +3985,6 @@
         }
       }
 
-      // 3. Check in Purchases
       if (!resolvedUid) {
         const matchedP = Object.values(appState.purchases || {}).find(p => 
           (p.paymentId && p.paymentId.toLowerCase() === lowerInput) ||
@@ -3483,7 +3996,6 @@
         }
       }
 
-      // 4. Check in Support Tickets (by Email or Ticket ID)
       if (!resolvedUid) {
         const matchedTicket = Object.values(appState.supportTickets || {}).find(t => 
           (t.id && t.id.toLowerCase() === lowerInput) ||
@@ -3495,11 +4007,7 @@
         }
       }
 
-      // 5. Default fallback to input if looks like an ID
-      if (!resolvedUid) {
-        resolvedUid = input;
-      }
-
+      if (!resolvedUid) resolvedUid = input;
       renderInvestigatedUserDetails(resolvedUid);
     }
 
@@ -3516,14 +4024,12 @@
       const container = document.getElementById('userInvestigationContainer');
       container.style.display = 'block';
 
-      // 1. Gather User Profile info
       const profile = appState.discoveredUsers[targetUid] || (appState.userProfiles && appState.userProfiles[targetUid]) || {};
       document.getElementById('uProfileName').innerText = profile.name || 'Student Account';
       document.getElementById('uProfileUid').innerText = targetUid;
       document.getElementById('uProfileEmail').innerText = profile.email || 'Not available';
       document.getElementById('uProfileJoined').innerText = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString('en-IN') : 'Not available';
 
-      // 2. Fetch User Purchases & Entitlements
       const allPurchases = Object.values(appState.purchases || {}).filter(p => 
         (p.customerUid && p.customerUid.toLowerCase() === targetUid.toLowerCase()) || 
         (p.customerId && p.customerId.toLowerCase() === targetUid.toLowerCase()) ||
@@ -3531,7 +4037,6 @@
       );
       const userEnts = (appState.userEntitlements && appState.userEntitlements[targetUid]) ? appState.userEntitlements[targetUid] : {};
 
-      // 3. Fetch Transactions for this UID
       const fin = getDeduplicatedTransactionMetrics(appState.transactions);
       const userTxs = fin.uniqueList.filter(t => 
         (t.customerUid && t.customerUid.toLowerCase() === targetUid.toLowerCase()) || 
@@ -3541,15 +4046,14 @@
 
       let totalLiveSpent = 0;
       userTxs.forEach(t => {
-        if ((t.mode || '').toLowerCase() === 'live' && t.backendVerified && (t.status || '').toLowerCase() === 'successful' && (t.refundStatus || '').toLowerCase() !== 'refunded') {
+        if (t.backendVerified && (t.status || '').toLowerCase() === 'successful' && (t.refundStatus || '').toLowerCase() !== 'refunded') {
           totalLiveSpent += Number(t.amount || 0);
         }
       });
       document.getElementById('uProfileTotalSpent').innerHTML = `&#8377;${totalLiveSpent.toLocaleString('en-IN')}`;
 
-      // 4. Case Investigations & Discrepancy Diagnostics (FEATURE 5)
+      // Diagnostics
       const discrepancyBox = document.getElementById('userDiscrepancyBadge');
-      
       const hasCapturedWithoutNotes = userTxs.some(t => 
         (t.status || '').toLowerCase() === 'successful' && 
         t.backendVerified && 
@@ -3564,7 +4068,7 @@
           <i class="fa-solid fa-triangle-exclamation" style="font-size:1.3rem;"></i>
           <div>
             <strong>Investigation Alert (Payment Captured but Download Access Revoked/Missing):</strong><br>
-            A verified captured payment exists in the ledger for this student, but the product entitlement is revoked or missing in purchase records. You can restore access below after verification.
+            A verified captured payment exists in the ledger for this student, but the product entitlement is revoked or missing in purchase records.
           </div>
         `;
       } else if (hasFailedAttempts && !userTxs.some(t => (t.status || '').toLowerCase() === 'successful')) {
@@ -3585,7 +4089,7 @@
         `;
       }
 
-      // 5. Render Entitlements & Purchased Papers List (FEATURE 3 & 6)
+      // Render Entitlements
       const entTbody = document.getElementById('userEntitlementsTableBody');
       if (!allPurchases.length && !Object.keys(userEnts).length) {
         entTbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-dim);">No active purchased papers found for this UID</td></tr>`;
@@ -3648,14 +4152,13 @@
         }).join('');
       }
 
-      // 6. Render Transaction History for this User
+      // Transactions
       const payTbody = document.getElementById('userPaymentHistoryTableBody');
       if (!userTxs.length) {
-        payTbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No transactions on record for this student</td></tr>`;
+        payTbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-dim);">No transactions on record for this student</td></tr>`;
       } else {
         payTbody.innerHTML = userTxs.map(t => {
           const dateStr = t.timestamp ? new Date(t.timestamp).toLocaleDateString('en-IN', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '—';
-          const isLive = (t.mode || '').toLowerCase() === 'live';
           const isSuccess = (t.status || '').toLowerCase() === 'successful';
           return `
             <tr>
@@ -3664,7 +4167,6 @@
               <td style="font-family:'JetBrains Mono'; font-weight:700;">&#8377;${Number(t.amount || 0).toLocaleString('en-IN')}</td>
               <td><code>${escapeHtml(t.orderId || '—')}</code></td>
               <td><code>${escapeHtml(t.paymentId || '—')}</code></td>
-              <td><span class="status-badge ${isLive ? 'badge-live' : 'badge-test'}">${isLive ? 'LIVE' : 'TEST'}</span></td>
               <td><span class="status-badge ${isSuccess ? 'badge-published' : 'badge-failed'}">${t.status || 'Pending'}</span></td>
               <td>
                 <span class="status-badge ${t.backendVerified ? 'badge-published' : 'badge-draft'}">
@@ -3676,7 +4178,7 @@
         }).join('');
       }
 
-      // 7. Render Tickets Raised by this User
+      // Tickets
       const userTickets = Object.values(appState.supportTickets || {}).filter(t => t.uid && t.uid.toLowerCase() === targetUid.toLowerCase());
       const ticketTbody = document.getElementById('userTicketsHistoryTableBody');
       if (!userTickets.length) {
@@ -3702,24 +4204,19 @@
       }
     }
 
-    /* DOWNLOAD ACCESS REVOKE / RESTORE (FEATURE 3 & 6) */
     function promptRevokeUserEntitlement(uid, productId, productTitle) {
       openDeleteConfirmModal(
-        `Are you sure you want to <strong>REVOKE Download Access</strong> for user <code>${escapeHtml(uid)}</code> on paper <strong>${escapeHtml(productTitle)}</strong>?<br><br>The server-side entitlement status will immediately be marked as <code>revoked</code>, preventing future cloud downloads and online reading in the User Panel. Offline files already stored on the device cannot be deleted remotely.`,
+        `Are you sure you want to <strong>REVOKE Download Access</strong> for user <code>${escapeHtml(uid)}</code> on paper <strong>${escapeHtml(productTitle)}</strong>?<br><br>The server-side entitlement status will immediately be marked as <code>revoked</code>.`,
         async () => {
           const timestamp = Date.now();
           const adminKey = document.getElementById('cfgAdminSecurityKey').value.trim();
           const backendUrl = document.getElementById('cfgBackendUrl').value.trim() || 'https://shailesh-qa-payment-api.growtrading453.workers.dev';
 
-          // 1. Send to Cloudflare Worker Backend if URL available
           if (backendUrl && isValidHttpUrl(backendUrl)) {
             try {
               await fetch(`${backendUrl}/api/admin/revoke-entitlement`, {
                 method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-admin-key': adminKey
-                },
+                headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
                 body: JSON.stringify({ uid, productId, action: 'revoke', timestamp })
               });
             } catch (err) {
@@ -3727,7 +4224,6 @@
             }
           }
 
-          // 2. Persist in Firebase RTDB /userEntitlements
           db.ref(`userEntitlements/${uid}/${productId}`).set({
             status: 'revoked',
             revokedAt: timestamp,
@@ -3755,10 +4251,7 @@
         try {
           await fetch(`${backendUrl}/api/admin/restore-entitlement`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-admin-key': adminKey
-            },
+            headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
             body: JSON.stringify({ uid, productId, action: 'restore', timestamp })
           });
         } catch (err) {
@@ -3782,14 +4275,14 @@
     }
 
     /* ----------------------------------------------------
-       9. CLASS MANAGEMENT
+       CLASS MANAGEMENT
     ---------------------------------------------------- */
     function renderClassesTable() {
       const tbody = document.getElementById('classesTableBody');
       const list = Object.entries(appState.classes || {}).map(([id, val]) => ({ id, ...val })).sort((a,b) => (a.order || 0) - (b.order || 0));
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-dim);">No classes created yet. Click "Create Class" to begin.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-dim);">No classes created yet.</td></tr>`;
         return;
       }
 
@@ -3865,7 +4358,7 @@
     }
 
     /* ----------------------------------------------------
-       10. CLASS YEARS MANAGEMENT
+       CLASS YEARS MANAGEMENT
     ---------------------------------------------------- */
     function renderYearsTable() {
       const filterClassId = document.getElementById('yearFilterClass').value;
@@ -3950,7 +4443,7 @@
     }
 
     /* ----------------------------------------------------
-       11. SUBJECTS HIERARCHY (UNLIMITED DEPTH)
+       SUBJECTS HIERARCHY
     ---------------------------------------------------- */
     function renderSubjectHierarchyView() {
       const container = document.getElementById('subjectHierarchyNodes');
@@ -3986,7 +4479,6 @@
             <p>No sub-categories in this level.</p>
             <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: center;">
               <button class="btn btn-primary btn-sm" onclick="openSubjectModal('${currentParent || ''}')"><i class="fa-solid fa-plus"></i> Create Sub-Subject</button>
-              ${currentParent ? `<button class="btn btn-secondary btn-sm" onclick="openChapterModalDirect('${currentParent}')"><i class="fa-solid fa-bookmark"></i> Create Chapter</button>` : ''}
             </div>
           </div>
         `;
@@ -4011,7 +4503,6 @@
                 <i class="fa-solid fa-folder-open"></i> Explore
               </button>
               <button class="action-icon" title="Add Nested Sub-Subject" onclick="openSubjectModal('${s.id}')"><i class="fa-solid fa-plus"></i></button>
-              <button class="action-icon" title="Add Chapter Here" onclick="openChapterModalDirect('${s.id}')"><i class="fa-solid fa-bookmark"></i></button>
               <button class="action-icon" title="Edit" onclick="editSubjectModal('${s.id}')"><i class="fa-solid fa-pen-to-square"></i></button>
               <button class="action-icon danger" title="Delete" onclick="confirmDeleteSubject('${s.id}')"><i class="fa-solid fa-trash"></i></button>
             </div>
@@ -4086,7 +4577,7 @@
     }
 
     /* ----------------------------------------------------
-       12. CHAPTER MANAGEMENT
+       CHAPTER MANAGEMENT
     ---------------------------------------------------- */
     function renderChaptersTable() {
       const filterSub = document.getElementById('chapterSubjectFilter').value;
@@ -4132,8 +4623,6 @@
       openModal('modalChapter');
     }
 
-    function openChapterModalDirect(subjectId) { openChapterModal({ subjectId: subjectId }); }
-
     function editChapterModal(id) {
       const ch = appState.chapters[id];
       if (ch) openChapterModal({ id, ...ch });
@@ -4176,7 +4665,7 @@
     }
 
     /* ----------------------------------------------------
-       13. UPLOAD & PRODUCT CREATION (IMAGE URL SYSTEM)
+       UPLOAD SOLVED QUESTION PAPERS (IMAGE URL SYSTEM)
     ---------------------------------------------------- */
     function resetProductForm() {
       document.getElementById('productUploadForm').reset();
@@ -4185,12 +4674,6 @@
       clearMainThumbUrl();
       renderQaUrlsDeck();
       onPaperClassChanged();
-    }
-
-    function isValidHttpUrl(string) {
-      let url;
-      try { url = new URL(string); } catch (_) { return false; }
-      return url.protocol === "http:" || url.protocol === "https:";
     }
 
     function updateMainThumbPreview() {
@@ -4591,7 +5074,7 @@
     }
 
     /* ----------------------------------------------------
-       14. ALL PAPERS TABLE
+       ALL PAPERS TABLE
     ---------------------------------------------------- */
     function renderProductsTable() {
       const tbody = document.getElementById('productsTableBody');
@@ -4682,7 +5165,7 @@
     }
 
     /* ----------------------------------------------------
-       15. PURCHASES VIEW
+       PURCHASES VIEW
     ---------------------------------------------------- */
     function renderPurchasesTable() {
       const tbody = document.getElementById('purchasesTableBody');
@@ -4701,21 +5184,19 @@
       list.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No purchases registered</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-dim);">No purchases registered</td></tr>`;
         return;
       }
 
       tbody.innerHTML = list.map(pc => {
         const prod = appState.products[pc.productId] || {};
         const dateStr = pc.timestamp ? new Date(pc.timestamp).toLocaleString('en-IN') : '—';
-        const isLive = (pc.mode || '').toLowerCase() === 'live';
         return `
           <tr>
             <td><code>${escapeHtml(pc.id)}</code></td>
             <td style="font-weight:700; color:#FFF;">${escapeHtml(prod.title || pc.productTitle || pc.productId)}</td>
             <td><code style="font-size:0.75rem;">${escapeHtml(pc.customerUid || pc.customerId || 'Direct Buyer')}</code></td>
             <td style="font-family:'JetBrains Mono'; font-weight:700;">&#8377;${Number(pc.amount || 0).toLocaleString('en-IN')}</td>
-            <td><span class="status-badge ${isLive ? 'badge-live' : 'badge-test'}">${isLive ? 'LIVE' : 'TEST'}</span></td>
             <td><code style="font-size:0.75rem;">${escapeHtml(pc.paymentId || 'Verified Capture')}</code></td>
             <td style="font-size:0.74rem; color:var(--text-muted);">${dateStr}</td>
             <td><span class="status-badge badge-published"><i class="fa-solid fa-lock-open"></i> Entitled</span></td>
@@ -4725,115 +5206,65 @@
     }
 
     /* -------------------------------------------------------------------------
-       16. RAZORPAY GATEWAY CONTROL CENTER: DUAL MODE & SETTINGS
+       RAZORPAY LIVE GATEWAY CONTROL & TELEMETRY
     ------------------------------------------------------------------------- */
-    function setDualBackendMode(mode) {
-      appState.dualGateway.backendMode = mode;
+    function updateGatewayStatusIndicator() {
+      const rzp = appState.settings.razorpay || {};
+      const badge = document.getElementById('gatewayStatusBadge');
+      const text = document.getElementById('gatewayStatusText');
+      const status = (document.getElementById('cfgRzpActive') ? document.getElementById('cfgRzpActive').value : (rzp.status || 'active')).toLowerCase();
 
-      const btnServer = document.getElementById('btnModeServer');
-      const btnDirect = document.getElementById('btnModeDirect');
-      const containerServer = document.getElementById('containerServerMode');
-      const containerDirect = document.getElementById('containerDirectMode');
-      const subtitle = document.getElementById('modeConfigSubtitle');
-      const banner = document.getElementById('gatewayModeBanner');
-
-      if (mode === 'server') {
-        btnServer.className = 'mode-pill-btn active server';
-        btnDirect.className = 'mode-pill-btn';
-        containerServer.style.display = 'block';
-        containerDirect.style.display = 'none';
-        subtitle.innerText = 'Active Mode: Server Mode (Trusted Cloud Function Architecture)';
-
-        banner.className = 'backend-alert-box';
-        banner.innerHTML = `
-          <i class="fa-solid fa-shield-halved"></i>
-          <div>
-            <strong>Server Mode Active (Backend ON):</strong>
-            All Razorpay Orders, signatures, and payments are strictly created and verified by your trusted Backend Cloud API using HMAC-SHA256. Key secrets are never stored in public HTML or public RTDB.
-          </div>
-        `;
+      if (status === 'disabled') {
+        badge.className = 'gateway-indicator disabled';
+        text.innerText = 'Gateway Inactive';
+      } else if (!rzp.backendEndpoint) {
+        badge.className = 'gateway-indicator unverified';
+        text.innerText = 'Backend Missing';
       } else {
-        btnServer.className = 'mode-pill-btn';
-        btnDirect.className = 'mode-pill-btn active direct';
-        containerServer.style.display = 'none';
-        containerDirect.style.display = 'block';
-        subtitle.innerText = 'Active Mode: Direct Mode (Browser Sandbox Checkout Testing)';
-
-        banner.className = 'backend-alert-box direct';
-        banner.innerHTML = `
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <div>
-            <strong>Direct Mode Active (Backend OFF — Testing / Dev Only):</strong>
-            Direct Mode allows executing sandbox Razorpay checkouts directly from the browser without calling an external backend server. 
-            <strong>Security Notice:</strong> Client-side callback verification cannot be cryptographically trusted for live commercial unlock. Direct Mode secrets remain strictly inside your browser session and are NOT uploaded to public Firebase Database.
-          </div>
-        `;
+        badge.className = 'gateway-indicator server-live';
+        text.innerText = 'Razorpay: LIVE';
       }
 
-      updateGatewayStatusIndicator();
-    }
-
-    function toggleInputSecretVisibility(inputId, btnEl) {
-      const input = document.getElementById(inputId);
-      const icon = btnEl.querySelector('i');
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.className = 'fa-solid fa-eye-slash';
-      } else {
-        input.type = 'password';
-        icon.className = 'fa-solid fa-eye';
+      const statusLiveSecret = document.getElementById('statusLiveSecret');
+      if (statusLiveSecret) {
+        if (rzp.hasLiveSecret) statusLiveSecret.innerHTML = '<span style="color:var(--emerald-500);"><i class="fa-solid fa-circle-check"></i> Configured in worker vault</span>';
+        else statusLiveSecret.innerHTML = '<span style="color:var(--amber-500);"><i class="fa-solid fa-triangle-exclamation"></i> Not configured yet</span>';
       }
-    }
 
-    function onEnvironmentModeChanged() {
-      updateGatewayStatusIndicator();
+      updateDashboardTelemetryStrip(Object.values(appState.transactions || {}));
     }
 
     async function saveGatewayConfiguration() {
-      const backendMode = appState.dualGateway.backendMode;
-      const envMode = document.getElementById('cfgRzpMode').value;
       const activeStatus = document.getElementById('cfgRzpActive').value;
-
       const backendUrl = document.getElementById('cfgBackendUrl').value.trim();
-      const testKeyId = document.getElementById('cfgTestKeyId').value.trim();
       const liveKeyId = document.getElementById('cfgLiveKeyId').value.trim();
-      const testSecretInput = document.getElementById('cfgTestSecret').value.trim();
       const liveSecretInput = document.getElementById('cfgLiveSecret').value.trim();
 
-      const directTestKeyId = document.getElementById('cfgDirectTestKeyId').value.trim();
-      const directLiveKeyId = document.getElementById('cfgDirectLiveKeyId').value.trim();
-      const directTestSecretInput = document.getElementById('cfgDirectTestSecret').value.trim();
-      const directLiveSecretInput = document.getElementById('cfgDirectLiveSecret').value.trim();
-
-      if (directTestSecretInput) appState.dualGateway.sessionDirectTestSecret = directTestSecretInput;
-      if (directLiveSecretInput) appState.dualGateway.sessionDirectLiveSecret = directLiveSecretInput;
-
       const existingRzp = appState.settings.razorpay || {};
-      let hasTestSecret = existingRzp.hasTestSecret || false;
       let hasLiveSecret = existingRzp.hasLiveSecret || false;
 
-      if (backendMode === 'server' && (testSecretInput || liveSecretInput)) {
+      if (liveSecretInput) {
         if (backendUrl && isValidHttpUrl(backendUrl)) {
           try {
-            pushToast('Syncing secrets with backend vault...', 'info');
-            const res = await fetch(backendUrl, {
+            pushToast('Syncing live secret with worker vault...', 'info');
+            const res = await fetch(`${backendUrl}/api/admin/store-secrets`, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 
+                'Content-Type': 'application/json',
+                'x-admin-key': document.getElementById('cfgAdminSecurityKey').value.trim()
+              },
               body: JSON.stringify({
-                action: 'store_secrets',
-                testSecret: testSecretInput || undefined,
-                liveSecret: liveSecretInput || undefined
+                liveSecret: liveSecretInput
               })
             });
             if (res.ok) {
-              pushToast('Secrets securely stored in backend vault!', 'success');
-              if (testSecretInput) hasTestSecret = true;
-              if (liveSecretInput) hasLiveSecret = true;
+              pushToast('Live secret securely stored in worker vault!', 'success');
+              hasLiveSecret = true;
             } else {
-              pushToast(`Backend secret sync status HTTP ${res.status}.`, 'warning');
+              pushToast(`Worker secret sync status HTTP ${res.status}.`, 'warning');
             }
           } catch (err) {
-            pushToast(`Backend secret transmission failed: ${err.message}`, 'warning');
+            pushToast(`Worker transmission warning: ${err.message}`, 'warning');
           }
         } else {
           pushToast('Please enter a valid Backend API URL to store secrets securely.', 'warning');
@@ -4841,27 +5272,19 @@
       }
 
       const rzpConfig = {
-        backendMode: backendMode,
-        mode: envMode,
+        mode: 'live',
         status: activeStatus,
         backendEndpoint: backendUrl,
-        testKeyId: testKeyId,
         liveKeyId: liveKeyId,
-        directTestKeyId: directTestKeyId,
-        directLiveKeyId: directLiveKeyId,
-        hasTestSecret: hasTestSecret,
         hasLiveSecret: hasLiveSecret,
-        hasDirectTestSecret: !!(appState.dualGateway.sessionDirectTestSecret || directTestSecretInput),
-        hasDirectLiveSecret: !!(appState.dualGateway.sessionDirectLiveSecret || directLiveSecretInput),
-        lastConnectionCheck: appState.dualGateway.lastConnectionCheck || existingRzp.lastConnectionCheck || null,
+        lastConnectionCheck: appState.liveGateway.lastConnectionCheck || existingRzp.lastConnectionCheck || null,
         updatedAt: firebase.database.ServerValue.TIMESTAMP
       };
 
       db.ref('settings/razorpay').set(rzpConfig)
         .then(() => {
-          pushToast(`Razorpay settings saved (${backendMode === 'server' ? 'Server Mode' : 'Direct Mode'} • ${envMode.toUpperCase()})!`, 'success');
-          recordActivity('CONFIG_GATEWAY', 'Payment', `Saved Dual Gateway Mode: ${backendMode.toUpperCase()}, Env: ${envMode.toUpperCase()}`);
-          document.getElementById('cfgTestSecret').value = '';
+          pushToast('Razorpay Live settings saved successfully!', 'success');
+          recordActivity('CONFIG_GATEWAY', 'Payment', `Saved Live Gateway Settings (Status: ${activeStatus})`);
           document.getElementById('cfgLiveSecret').value = '';
           updateGatewayStatusIndicator();
         })
@@ -4873,252 +5296,81 @@
       const fb = document.getElementById('backendConnectionFeedback');
       const connIcon = document.getElementById('connStatusIcon');
       const connText = document.getElementById('connStatusText');
-
-      const backendMode = appState.dualGateway.backendMode;
-      const envMode = document.getElementById('cfgRzpMode').value;
       const backendUrl = document.getElementById('cfgBackendUrl').value.trim();
+      const activeKeyId = document.getElementById('cfgLiveKeyId').value.trim();
 
       fb.style.display = 'block';
 
-      if (backendMode === 'server') {
-        const activeKeyId = (envMode === 'live')
-          ? document.getElementById('cfgLiveKeyId').value.trim()
-          : document.getElementById('cfgTestKeyId').value.trim();
+      if (!backendUrl || !isValidHttpUrl(backendUrl)) {
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#EF4444';
+        fb.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Backend Not Configured:</strong> Provide a valid Cloudflare Worker API URL.';
+        connIcon.className = 'fa-solid fa-circle-xmark';
+        connIcon.style.color = 'var(--rose-500)';
+        connText.innerText = 'Backend Missing';
+        connText.style.color = 'var(--rose-500)';
+        appState.liveGateway.backendStatus = 'offline';
+        updateGatewayStatusIndicator();
+        return;
+      }
 
-        if (!backendUrl || !isValidHttpUrl(backendUrl)) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Testing Ping...';
+      fb.style.background = 'rgba(0, 210, 255, 0.15)';
+      fb.style.color = '#00D2FF';
+      fb.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Pinging Cloudflare Worker for Live communication...';
+
+      try {
+        const res = await fetch(`${backendUrl}/health`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          fb.style.background = 'rgba(16, 185, 129, 0.15)';
+          fb.style.color = '#10B981';
+          fb.innerHTML = '<i class="fa-solid fa-circle-check"></i> <strong>Cloudflare Worker Online:</strong> Worker responded with HTTP 200. Ready for Live payments!';
+          connIcon.className = 'fa-solid fa-circle-check';
+          connIcon.style.color = 'var(--emerald-500)';
+          connText.innerText = 'Connected (LIVE)';
+          connText.style.color = 'var(--emerald-500)';
+          appState.liveGateway.backendStatus = 'connected';
+          appState.liveGateway.lastConnectionCheck = Date.now();
+          db.ref('settings/razorpay/lastConnectionCheck').set(appState.liveGateway.lastConnectionCheck).catch(() => {});
+          pushToast('Worker live connection confirmed!', 'success');
+        } else {
           fb.style.background = 'rgba(239, 68, 68, 0.15)';
           fb.style.color = '#EF4444';
-          fb.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <strong>Backend Not Configured:</strong> Provide a valid Backend API URL to test server connection.';
+          fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> <strong>Worker Returned Error:</strong> HTTP ${res.status}. Check Worker logs.`;
           connIcon.className = 'fa-solid fa-circle-xmark';
           connIcon.style.color = 'var(--rose-500)';
-          connText.innerText = 'Backend Missing';
+          connText.innerText = 'Server Error';
           connText.style.color = 'var(--rose-500)';
-          appState.dualGateway.backendStatus = 'offline';
-          updateGatewayStatusIndicator();
-          return;
+          appState.liveGateway.backendStatus = 'error';
         }
-
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Testing Ping...';
-        fb.style.background = 'rgba(0, 210, 255, 0.15)';
-        fb.style.color = '#00D2FF';
-        fb.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Pinging backend for authentic ${envMode.toUpperCase()} communication...`;
-
-        try {
-          const res = await fetch(backendUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'test_connection', mode: envMode, keyId: activeKeyId })
-          });
-
-          if (res.ok) {
-            fb.style.background = 'rgba(16, 185, 129, 0.15)';
-            fb.style.color = '#10B981';
-            fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Backend Online & Verified:</strong> Server responds successfully with HTTP 200. Ready for ${envMode.toUpperCase()} checkout!`;
-            connIcon.className = 'fa-solid fa-circle-check';
-            connIcon.style.color = 'var(--emerald-500)';
-            connText.innerText = `Connected (${envMode.toUpperCase()})`;
-            connText.style.color = 'var(--emerald-500)';
-            appState.dualGateway.backendStatus = 'connected';
-            appState.dualGateway.lastConnectionCheck = Date.now();
-            db.ref('settings/razorpay/lastConnectionCheck').set(appState.dualGateway.lastConnectionCheck).catch(() => {});
-            pushToast(`Server Mode (${envMode.toUpperCase()}) connection confirmed!`, 'success');
-          } else {
-            fb.style.background = 'rgba(239, 68, 68, 0.15)';
-            fb.style.color = '#EF4444';
-            fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> <strong>Backend Returned Error:</strong> HTTP ${res.status}. Check API secret or server logs.`;
-            connIcon.className = 'fa-solid fa-circle-xmark';
-            connIcon.style.color = 'var(--rose-500)';
-            connText.innerText = 'Server Error';
-            connText.style.color = 'var(--rose-500)';
-            appState.dualGateway.backendStatus = 'error';
-          }
-        } catch (err) {
-          fb.style.background = 'rgba(239, 68, 68, 0.15)';
-          fb.style.color = '#EF4444';
-          fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> <strong>Backend Offline / Unreachable:</strong> ${escapeHtml(err.message)}. Ensure CORS is permitted on the endpoint.`;
-          connIcon.className = 'fa-solid fa-circle-xmark';
-          connIcon.style.color = 'var(--rose-500)';
-          connText.innerText = 'Backend Offline';
-          connText.style.color = 'var(--rose-500)';
-          appState.dualGateway.backendStatus = 'offline';
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fa-solid fa-plug-circle-check"></i> Test Connection';
-          updateGatewayStatusIndicator();
-        }
-      } else {
-        const directKeyId = (envMode === 'live')
-          ? document.getElementById('cfgDirectLiveKeyId').value.trim()
-          : document.getElementById('cfgDirectTestKeyId').value.trim();
-
-        if (!directKeyId) {
-          fb.style.background = 'rgba(245, 158, 11, 0.15)';
-          fb.style.color = '#F59E0B';
-          fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Please enter Direct Mode ${envMode.toUpperCase()} Key ID before testing.`;
-          return;
-        }
-
-        const expectedPrefix = (envMode === 'live') ? 'rzp_live_' : 'rzp_test_';
-        if (!directKeyId.startsWith(expectedPrefix)) {
-          fb.style.background = 'rgba(239, 68, 68, 0.15)';
-          fb.style.color = '#EF4444';
-          fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> <strong>Invalid Key Format:</strong> Direct ${envMode.toUpperCase()} Key ID must start with <code>${expectedPrefix}</code>.`;
-          connIcon.className = 'fa-solid fa-circle-xmark';
-          connIcon.style.color = 'var(--rose-500)';
-          connText.innerText = 'Invalid Key Format';
-          connText.style.color = 'var(--rose-500)';
-          return;
-        }
-
-        fb.style.background = 'rgba(0, 210, 255, 0.15)';
-        fb.style.color = '#00D2FF';
-        fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Direct Mode Configured:</strong> Key format verified for ${envMode.toUpperCase()} checkout! Ready for browser test runs.`;
-        connIcon.className = 'fa-solid fa-circle-check';
-        connIcon.style.color = 'var(--electric-cyan)';
-        connText.innerText = `Direct Ready (${envMode.toUpperCase()})`;
-        connText.style.color = 'var(--electric-cyan)';
-        appState.dualGateway.backendStatus = 'connected';
-        appState.dualGateway.lastConnectionCheck = Date.now();
-        db.ref('settings/razorpay/lastConnectionCheck').set(appState.dualGateway.lastConnectionCheck).catch(() => {});
-        pushToast(`Direct Mode (${envMode.toUpperCase()}) verified!`, 'success');
+      } catch (err) {
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#EF4444';
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> <strong>Worker Unreachable:</strong> ${escapeHtml(err.message)}. Ensure CORS allows this origin.`;
+        connIcon.className = 'fa-solid fa-circle-xmark';
+        connIcon.style.color = 'var(--rose-500)';
+        connText.innerText = 'Worker Offline';
+        connText.style.color = 'var(--rose-500)';
+        appState.liveGateway.backendStatus = 'offline';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-plug-circle-check"></i> Test Backend Ping';
         updateGatewayStatusIndicator();
       }
     }
 
-    function runDirectTestCheckout() {
-      const envMode = document.getElementById('cfgRzpMode').value;
-      const keyId = (envMode === 'live')
-        ? document.getElementById('cfgDirectLiveKeyId').value.trim()
-        : document.getElementById('cfgDirectTestKeyId').value.trim();
-
-      if (!keyId) {
-        pushToast(`Please enter Direct Mode ${envMode.toUpperCase()} Key ID first`, 'error');
-        return;
-      }
-
-      if (typeof Razorpay === 'undefined') {
-        pushToast('Razorpay Checkout SDK not loaded. Check internet connection.', 'error');
-        return;
-      }
-
-      pushToast(`Initiating Direct Mode ${envMode.toUpperCase()} test checkout...`, 'info');
-
-      const options = {
-        key: keyId,
-        amount: 10000,
-        currency: "INR",
-        name: "Shailesh QA Marketplace",
-        description: `Direct Mode Sandbox Test (${envMode.toUpperCase()})`,
-        image: document.getElementById('cfgSiteLogo').value || "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
-        handler: function (response) {
-          const paymentId = response.razorpay_payment_id || ('pay_direct_' + Date.now());
-          const orderId = response.razorpay_order_id || ('order_direct_' + Date.now());
-
-          pushToast(`Payment Captured: ${paymentId}`, 'success');
-
-          const txRef = db.ref('transactions').push();
-          const txPayload = {
-            id: txRef.key,
-            orderId: orderId,
-            paymentId: paymentId,
-            productId: 'test_direct_item',
-            productTitle: 'Direct Mode Sandbox Test Paper',
-            amount: 100,
-            currency: 'INR',
-            mode: envMode,
-            gatewayArchitecture: 'direct_client',
-            status: 'successful',
-            backendVerified: false,
-            verificationNotes: 'Direct Mode Client-side Test Run',
-            timestamp: firebase.database.ServerValue.TIMESTAMP
-          };
-
-          txRef.set(txPayload);
-          recordActivity('DIRECT_PAYMENT_TEST', 'Payment', `Executed direct test payment ${paymentId} (${envMode.toUpperCase()})`);
-        },
-        prefill: {
-          name: "Test Student",
-          email: "test@shaileshmarketplace.com",
-          contact: "9876543210"
-        },
-        theme: { color: "#0066FF" }
-      };
-
-      try {
-        const rzpInstance = new Razorpay(options);
-        rzpInstance.on('payment.failed', function (response) {
-          pushToast(`Direct Payment Failed: ${response.error.description}`, 'error');
-          const txRef = db.ref('transactions').push();
-          txRef.set({
-            id: txRef.key,
-            orderId: response.error.metadata ? response.error.metadata.order_id : ('ord_fail_' + Date.now()),
-            paymentId: response.error.metadata ? response.error.metadata.payment_id : ('pay_fail_' + Date.now()),
-            productId: 'test_direct_item',
-            productTitle: 'Direct Mode Sandbox Test Paper',
-            amount: 100,
-            currency: 'INR',
-            mode: envMode,
-            gatewayArchitecture: 'direct_client',
-            status: 'failed',
-            backendVerified: false,
-            timestamp: firebase.database.ServerValue.TIMESTAMP
-          });
-        });
-        rzpInstance.open();
-      } catch (err) {
-        pushToast(`Razorpay checkout initialization error: ${err.message}`, 'error');
-      }
-    }
-
-    function updateGatewayStatusIndicator() {
-      const rzp = appState.settings.razorpay || {};
-      const badge = document.getElementById('gatewayStatusBadge');
-      const text = document.getElementById('gatewayStatusText');
-      const backendMode = appState.dualGateway.backendMode || rzp.backendMode || 'server';
-      const envMode = (document.getElementById('cfgRzpMode') ? document.getElementById('cfgRzpMode').value : (rzp.mode || 'test')).toLowerCase();
-      const status = (document.getElementById('cfgRzpActive') ? document.getElementById('cfgRzpActive').value : (rzp.status || 'active')).toLowerCase();
-
-      if (status === 'disabled') {
-        badge.className = 'gateway-indicator disabled';
-        text.innerText = 'Gateway Inactive';
-      } else if (backendMode === 'direct') {
-        badge.className = 'gateway-indicator direct-test';
-        text.innerText = `DIRECT: ${envMode.toUpperCase()}`;
-      } else if (!rzp.backendEndpoint) {
-        badge.className = 'gateway-indicator unverified';
-        text.innerText = 'Backend Missing';
-      } else if (envMode === 'live') {
-        badge.className = 'gateway-indicator server-live';
-        text.innerText = 'SERVER: LIVE';
-      } else {
-        badge.className = 'gateway-indicator server-test';
-        text.innerText = 'SERVER: TEST';
-      }
-
-      const statusTestSecret = document.getElementById('statusTestSecret');
-      if (statusTestSecret) {
-        if (rzp.hasTestSecret) statusTestSecret.innerHTML = '<span style="color:var(--emerald-500);"><i class="fa-solid fa-circle-check"></i> Configured in backend vault</span>';
-        else statusTestSecret.innerHTML = '<span style="color:var(--amber-500);"><i class="fa-solid fa-triangle-exclamation"></i> Not configured yet</span>';
-      }
-
-      const statusLiveSecret = document.getElementById('statusLiveSecret');
-      if (statusLiveSecret) {
-        if (rzp.hasLiveSecret) statusLiveSecret.innerHTML = '<span style="color:var(--emerald-500);"><i class="fa-solid fa-circle-check"></i> Configured in backend vault</span>';
-        else statusLiveSecret.innerHTML = '<span style="color:var(--amber-500);"><i class="fa-solid fa-triangle-exclamation"></i> Not configured yet</span>';
-      }
-
-      updateDashboardTelemetryStrip(Object.values(appState.transactions || {}));
-    }
-
     /* -------------------------------------------------------------------------
-       17. TRANSACTIONS LEDGER (DEDUPLICATED, SEARCHABLE, REFUND ACTIONABLE)
+       TRANSACTIONS LEDGER (LIVE PRODUCTION ONLY)
     ------------------------------------------------------------------------- */
     function renderTransactionsTable() {
       const tbody = document.getElementById('transactionsTableBody');
       const search = (document.getElementById('txSearchFilter').value || '').toLowerCase();
       const statusFilter = (document.getElementById('txStatusFilter').value || '').toLowerCase();
-      const modeFilter = (document.getElementById('txModeFilter').value || '').toLowerCase();
 
       const fin = getDeduplicatedTransactionMetrics(appState.transactions);
       let list = fin.uniqueList;
@@ -5137,12 +5389,9 @@
           list = list.filter(t => (t.status || '').toLowerCase() === statusFilter);
         }
       }
-      if (modeFilter) {
-        list = list.filter(t => (t.mode || '').toLowerCase() === modeFilter);
-      }
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-dim);">No transactions match filter criteria</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-dim);">No transactions match filter criteria</td></tr>`;
         return;
       }
 
@@ -5157,8 +5406,6 @@
         else if (st === 'successful') stBadge = 'badge-published';
         else if (st === 'failed') stBadge = 'badge-failed';
 
-        const isLive = (t.mode || '').toLowerCase() === 'live';
-
         return `
           <tr>
             <td style="font-size:0.74rem; color:var(--text-muted);">${dateStr}</td>
@@ -5169,11 +5416,10 @@
             <td style="font-family:'JetBrains Mono'; font-weight:700;">&#8377;${Number(t.amount || 0).toLocaleString('en-IN')}</td>
             <td><code>${escapeHtml(t.paymentId || '—')}</code></td>
             <td><code>${escapeHtml(t.orderId || '—')}</code></td>
-            <td><span class="status-badge ${isLive ? 'badge-live' : 'badge-test'}">${isLive ? 'LIVE' : 'TEST'}</span></td>
             <td><span class="status-badge ${stBadge}">${isRefunded ? 'Refunded' : (t.status || 'Pending')}</span></td>
             <td>
               <span class="status-badge ${t.backendVerified ? 'badge-published' : 'badge-draft'}">
-                ${t.backendVerified ? '<i class="fa-solid fa-check-double"></i> HMAC Verified' : (t.gatewayArchitecture === 'direct_client' ? 'Direct Callback' : 'Unverified')}
+                ${t.backendVerified ? '<i class="fa-solid fa-check-double"></i> HMAC Verified' : 'Unverified'}
               </span>
             </td>
             <td>
@@ -5198,7 +5444,6 @@
       if (!t) return;
 
       const dateStr = t.timestamp ? new Date(t.timestamp).toLocaleString('en-IN') : '—';
-      const isLive = (t.mode || '').toLowerCase() === 'live';
       const refundStatus = (t.refundStatus || '').toLowerCase();
       const isRefunded = refundStatus === 'refunded' || (t.status || '').toLowerCase() === 'refunded';
 
@@ -5226,8 +5471,8 @@
             <code>${escapeHtml(t.orderId || 'N/A')}</code>
           </div>
           <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
-            <span style="color:var(--text-muted);">Environment Mode:</span>
-            <span class="status-badge ${isLive ? 'badge-live' : 'badge-test'}">${isLive ? 'LIVE Mode' : 'TEST Sandbox'}</span>
+            <span style="color:var(--text-muted);">Environment:</span>
+            <span class="status-badge badge-live">Live Production</span>
           </div>
           <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
             <span style="color:var(--text-muted);">Settlement Status:</span>
@@ -5276,12 +5521,11 @@
     }
 
     /* -------------------------------------------------------------------------
-       18. SALES & REVENUE REPORTS (LIVE REVENUE SEPARATION & REFUND ADJUSTMENTS)
+       SALES & REVENUE REPORTS (STRICT LIVE REVENUE AUDIT)
     ------------------------------------------------------------------------- */
     function computeSalesReport() {
       const sDate = document.getElementById('reportStartDate').value;
       const eDate = document.getElementById('reportEndDate').value;
-      const scope = document.getElementById('reportScopeFilter').value;
 
       let start = sDate ? new Date(sDate).setHours(0,0,0,0) : 0;
       let end = eDate ? new Date(eDate).setHours(23,59,59,999) : Infinity;
@@ -5298,21 +5542,16 @@
       let liveRefundsPeriod = 0;
       let liveOrdersPeriod = 0;
 
-      let testGrossPeriod = 0;
-      let testRefundsPeriod = 0;
-      let testOrdersPeriod = 0;
-
       const productLiveAuditMap = {};
 
       periodTxs.forEach(t => {
-        const mode = (t.mode || 'test').toLowerCase();
         const status = (t.status || '').toLowerCase();
         const refundStatus = (t.refundStatus || '').toLowerCase();
         const isServerVerified = !!t.backendVerified;
         const amt = Number(t.amount || 0);
         const pid = t.productId || 'item_unknown';
 
-        if (mode === 'live' && isServerVerified) {
+        if (isServerVerified) {
           if (!productLiveAuditMap[pid]) {
             productLiveAuditMap[pid] = {
               title: t.productTitle || (appState.products[pid] ? appState.products[pid].title : 'Solved Paper'),
@@ -5339,32 +5578,17 @@
             liveRefundsPeriod += amt;
             productLiveAuditMap[pid].refundCount++;
           }
-        } else if (mode === 'test') {
-          if (status === 'successful') {
-            testGrossPeriod += amt;
-            testOrdersPeriod++;
-            if (refundStatus === 'refunded') testRefundsPeriod += amt;
-          } else if (status === 'refunded') {
-            testGrossPeriod += amt;
-            testRefundsPeriod += amt;
-          }
         }
       });
 
       const liveNetPeriod = Math.max(0, liveGrossPeriod - liveRefundsPeriod);
-      const testNetPeriod = Math.max(0, testGrossPeriod - testRefundsPeriod);
       const aov = liveOrdersPeriod > 0 ? Math.round(liveNetPeriod / liveOrdersPeriod) : 0;
-
-      const liveAttempts = periodTxs.filter(t => (t.mode || '').toLowerCase() === 'live').length;
-      const conv = liveAttempts > 0 ? Math.round((liveOrdersPeriod / liveAttempts) * 100) : 0;
 
       document.getElementById('reportRevenue').innerHTML = `&#8377;${liveNetPeriod.toLocaleString('en-IN')}`;
       document.getElementById('reportGrossRevenue').innerHTML = `&#8377;${liveGrossPeriod.toLocaleString('en-IN')}`;
       document.getElementById('reportRefundAdjustments').innerHTML = `-&#8377;${liveRefundsPeriod.toLocaleString('en-IN')}`;
-      document.getElementById('reportTestRevenue').innerHTML = `&#8377;${testNetPeriod.toLocaleString('en-IN')}`;
       document.getElementById('reportOrderCount').innerText = liveOrdersPeriod;
       document.getElementById('reportAvgOrder').innerHTML = `&#8377;${aov.toLocaleString('en-IN')}`;
-      document.getElementById('reportConversion').innerText = `${conv}%`;
 
       const sortedProds = Object.values(productLiveAuditMap).sort((a,b) => b.liveRevenue - a.liveRevenue);
       const topBody = document.getElementById('topSellingProductsBody');
@@ -5391,12 +5615,11 @@
     function resetReportDateFilters() {
       document.getElementById('reportStartDate').value = '';
       document.getElementById('reportEndDate').value = '';
-      document.getElementById('reportScopeFilter').value = 'live';
       computeSalesReport();
     }
 
     /* ----------------------------------------------------
-       19. PROMOTIONAL BANNERS
+       PROMOTIONAL BANNERS
     ---------------------------------------------------- */
     function renderBannersTable() {
       const tbody = document.getElementById('bannersTableBody');
@@ -5492,9 +5715,9 @@
       });
     }
 
-    /* -------------------------------------------------------------------------
-       20. PLATFORM SETTINGS (PART A: FULLY FUNCTIONAL WITH FIREBASE)
-    ------------------------------------------------------------------------- */
+    /* ----------------------------------------------------
+       PLATFORM SETTINGS
+    ---------------------------------------------------- */
     function populateSettingsView() {
       const s = appState.settings || {};
       
@@ -5516,22 +5739,12 @@
 
       if (s.razorpay) {
         const rzp = s.razorpay;
-        if (rzp.backendMode) {
-          setDualBackendMode(rzp.backendMode);
-        } else {
-          setDualBackendMode('server');
-        }
-
-        document.getElementById('cfgRzpMode').value = rzp.mode || 'test';
         document.getElementById('cfgRzpActive').value = rzp.status || 'active';
         document.getElementById('cfgBackendUrl').value = rzp.backendEndpoint || 'https://shailesh-qa-payment-api.growtrading453.workers.dev';
-        document.getElementById('cfgTestKeyId').value = rzp.testKeyId || '';
         document.getElementById('cfgLiveKeyId').value = rzp.liveKeyId || '';
-        document.getElementById('cfgDirectTestKeyId').value = rzp.directTestKeyId || '';
-        document.getElementById('cfgDirectLiveKeyId').value = rzp.directLiveKeyId || '';
 
         if (rzp.lastConnectionCheck) {
-          appState.dualGateway.lastConnectionCheck = rzp.lastConnectionCheck;
+          appState.liveGateway.lastConnectionCheck = rzp.lastConnectionCheck;
         }
       }
     }
@@ -5570,7 +5783,7 @@
     }
 
     /* ----------------------------------------------------
-       21. AUDIT LOGS VIEW
+       AUDIT LOGS VIEW
     ---------------------------------------------------- */
     function renderActivityLogsTable() {
       const tbody = document.getElementById('activityLogsBody');
@@ -5596,7 +5809,7 @@
     }
 
     /* ----------------------------------------------------
-       22. DROPDOWN REPOPULATORS
+       DROPDOWN REPOPULATORS
     ---------------------------------------------------- */
     function repopulateClassDropdowns() {
       const classes = Object.values(appState.classes || {}).filter(c => c.active !== false).sort((a,b) => (a.order || 0) - (b.order || 0));
@@ -5658,7 +5871,7 @@
     }
 
     /* ----------------------------------------------------
-       23. CSV & BACKUP EXPORTS
+       CSV & BACKUP EXPORTS
     ---------------------------------------------------- */
     function triggerDownload(content, filename, mime = 'text/csv;charset=utf-8;') {
       const blob = new Blob([content], { type: mime });
@@ -5675,10 +5888,10 @@
     function exportPurchasesCsv() {
       const list = Object.values(appState.purchases || {});
       if (!list.length) return pushToast('No purchases to export', 'warning');
-      let csv = 'Purchase ID,Product ID,Product Title,Customer ID,Amount (INR),Mode,Payment ID,Timestamp\n';
+      let csv = 'Purchase ID,Product ID,Product Title,Customer ID,Amount (INR),Payment ID,Timestamp\n';
       list.forEach(p => {
         const prod = appState.products[p.productId] || {};
-        csv += `"${p.id}","${p.productId}","${(prod.title || p.productTitle || '').replace(/"/g, '""')}","${p.customerUid || p.customerId || ''}",${p.amount || 0},"${p.mode || 'live'}","${p.paymentId || ''}","${p.timestamp ? new Date(p.timestamp).toISOString() : ''}"\n`;
+        csv += `"${p.id}","${p.productId}","${(prod.title || p.productTitle || '').replace(/"/g, '""')}","${p.customerUid || p.customerId || ''}",${p.amount || 0},"${p.paymentId || ''}","${p.timestamp ? new Date(p.timestamp).toISOString() : ''}"\n`;
       });
       triggerDownload(csv, `purchases_${Date.now()}.csv`);
     }
@@ -5687,16 +5900,16 @@
       const fin = getDeduplicatedTransactionMetrics(appState.transactions);
       const list = fin.uniqueList;
       if (!list.length) return pushToast('No transactions to export', 'warning');
-      let csv = 'Timestamp,Razorpay Order ID,Payment ID,Product,Actual Price,Mode,Currency,Status,Backend Verified,Refund Status\n';
+      let csv = 'Timestamp,Razorpay Order ID,Payment ID,Product,Price,Currency,Status,Backend Verified,Refund Status\n';
       list.forEach(t => {
-        csv += `"${t.timestamp ? new Date(t.timestamp).toISOString() : ''}","${t.orderId || ''}","${t.paymentId || ''}","${(t.productTitle || '').replace(/"/g, '""')}",${t.amount || 0},"${t.mode || 'live'}","${t.currency || 'INR'}","${t.status || ''}",${!!t.backendVerified},"${t.refundStatus || ''}"\n`;
+        csv += `"${t.timestamp ? new Date(t.timestamp).toISOString() : ''}","${t.orderId || ''}","${t.paymentId || ''}","${(t.productTitle || '').replace(/"/g, '""')}",${t.amount || 0},"${t.currency || 'INR'}","${t.status || ''}",${!!t.backendVerified},"${t.refundStatus || ''}"\n`;
       });
-      triggerDownload(csv, `transactions_ledger_${Date.now()}.csv`);
+      triggerDownload(csv, `live_transactions_ledger_${Date.now()}.csv`);
     }
 
     function exportSalesReportCsv() {
       const fin = getDeduplicatedTransactionMetrics(appState.transactions);
-      const list = fin.uniqueList.filter(t => (t.mode || '').toLowerCase() === 'live' && (t.status || '').toLowerCase() === 'successful' && t.backendVerified);
+      const list = fin.uniqueList.filter(t => (t.status || '').toLowerCase() === 'successful' && t.backendVerified);
       if (!list.length) return pushToast('No live captured sales data available', 'warning');
       let csv = 'Timestamp,Order ID,Payment ID,Product ID,Product Title,Verified Amount (INR),Refund Status\n';
       list.forEach(t => {
@@ -5726,6 +5939,8 @@
         transactions: appState.transactions,
         supportTickets: appState.supportTickets,
         userEntitlements: appState.userEntitlements,
+        affiliateProducts: appState.affiliateProducts,
+        affiliateUploadPayments: appState.affiliateUploadPayments,
         banners: appState.banners,
         settings: appState.settings,
         exportedAt: Date.now()
@@ -5735,7 +5950,7 @@
     }
 
     /* ----------------------------------------------------
-       24. MODAL CONTROLS & ESCAPE HELPERS
+       MODAL CONTROLS & ESCAPE HELPERS
     ---------------------------------------------------- */
     function openModal(id) {
       const modal = document.getElementById(id);
@@ -5769,11 +5984,11 @@
     }
 
     /* ----------------------------------------------------
-       25. DOM BOOTSTRAP
+       DOM BOOTSTRAP
     ---------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
       setupDatabaseListeners();
-      console.log("Shailesh QA Marketplace — Admin Panel Online (Real Financial Engine, User Investigation & Support Center Ready).");
+      console.log("Shailesh QA & Affiliate Marketplace — Live Production Admin Panel Ready.");
     });
   </script>
 </body>
