@@ -3420,10 +3420,14 @@
       const item = appState.affiliateProducts[id];
       if (!item) return;
 
-      db.ref(`affiliate_products/${id}`).update({
-        status: nextStatus,
-        updatedAt: firebase.database.ServerValue.TIMESTAMP
-      })
+      const updates = {};
+      updates[`affiliate_products/${id}/status`] = nextStatus;
+      updates[`affiliate_products/${id}/updatedAt`] = firebase.database.ServerValue.TIMESTAMP;
+      if (item.ownerUid && item.ownerUid !== 'ADMIN') {
+        updates[`user_affiliate_products/${item.ownerUid}/${id}/status`] = nextStatus;
+        updates[`user_affiliate_products/${item.ownerUid}/${id}/updatedAt`] = firebase.database.ServerValue.TIMESTAMP;
+      }
+      db.ref().update(updates)
       .then(() => {
         pushToast(`Affiliate Product "${item.title}" status: ${nextStatus.toUpperCase()}!`, 'success');
         recordActivity('AFFILIATE_APPROVAL', 'Affiliate', `Set status of product ${item.title} to ${nextStatus}`);
@@ -3436,10 +3440,14 @@
       if (!item) return;
       const nextActive = (item.active === false);
 
-      db.ref(`affiliate_products/${id}`).update({
-        active: nextActive,
-        updatedAt: firebase.database.ServerValue.TIMESTAMP
-      })
+      const updates = {};
+      updates[`affiliate_products/${id}/active`] = nextActive;
+      updates[`affiliate_products/${id}/updatedAt`] = firebase.database.ServerValue.TIMESTAMP;
+      if (item.ownerUid && item.ownerUid !== 'ADMIN') {
+        updates[`user_affiliate_products/${item.ownerUid}/${id}/active`] = nextActive;
+        updates[`user_affiliate_products/${item.ownerUid}/${id}/updatedAt`] = firebase.database.ServerValue.TIMESTAMP;
+      }
+      db.ref().update(updates)
       .then(() => {
         pushToast(`Listing visibility: ${nextActive ? 'Active' : 'Inactive'}`, 'info');
         recordActivity('AFFILIATE_VISIBILITY', 'Affiliate', `Set active state of ${item.title} to ${nextActive}`);
@@ -3452,7 +3460,12 @@
       if (!item) return;
 
       openDeleteConfirmModal(`Permanently delete affiliate product <strong>"${escapeHtml(item.title)}"</strong>?`, () => {
-        db.ref(`affiliate_products/${id}`).remove()
+        const updates = {};
+        updates[`affiliate_products/${id}`] = null;
+        if (item.ownerUid && item.ownerUid !== 'ADMIN') {
+          updates[`user_affiliate_products/${item.ownerUid}/${id}`] = null;
+        }
+        db.ref().update(updates)
           .then(() => {
             pushToast('Affiliate product removed', 'success');
             recordActivity('DELETE_AFFILIATE_PRODUCT', 'Affiliate', `Deleted product ${item.title}`);
@@ -3485,7 +3498,7 @@
 
       list.forEach(tx => {
         const s = (tx.status || 'pending').toLowerCase();
-        if (s === 'successful' && tx.backendVerified) {
+        if ((s === 'successful' || s === 'verified' || s === 'captured') && tx.backendVerified) {
           verifiedRev += Number(tx.amount || 19);
           verifiedCount++;
         } else if (s === 'failed') {
