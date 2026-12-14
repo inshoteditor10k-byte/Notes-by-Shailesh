@@ -2772,7 +2772,7 @@
       }, handleRtdbError);
 
       // Affiliate Products Listener
-      db.ref('affiliateProducts').on('value', snap => {
+      db.ref('affiliate_products').on('value', snap => {
         appState.affiliateProducts = snap.val() || {};
         renderAffiliateProductsTable();
         computeDashboardMetrics();
@@ -3237,7 +3237,7 @@
       }
 
       const discountPercentage = Math.round(((origPrice - discPrice) / origPrice) * 100);
-      const prodId = existingId || db.ref('affiliateProducts').push().key;
+      const prodId = existingId || db.ref('affiliate_products').push().key;
 
       const payload = {
         id: prodId,
@@ -3265,7 +3265,8 @@
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
 
       try {
-        await db.ref(`affiliateProducts/${prodId}`).set(payload);
+        await db.ref(`affiliate_products/${prodId}`).set(payload);
+        if (ownerUid !== 'ADMIN') await db.ref(`user_affiliate_products/${ownerUid}/${prodId}`).update(payload);
         pushToast(`Affiliate Product "${title}" सफलतापूर्वक सेव हुआ!`, 'success');
         recordActivity('SAVE_AFFILIATE_PRODUCT', 'Affiliate', `Saved product ${title} with ${discountPercentage}% discount`);
         closeModal('modalAffiliateProduct');
@@ -3419,7 +3420,7 @@
       const item = appState.affiliateProducts[id];
       if (!item) return;
 
-      db.ref(`affiliateProducts/${id}`).update({
+      db.ref(`affiliate_products/${id}`).update({
         status: nextStatus,
         updatedAt: firebase.database.ServerValue.TIMESTAMP
       })
@@ -3435,7 +3436,7 @@
       if (!item) return;
       const nextActive = (item.active === false);
 
-      db.ref(`affiliateProducts/${id}`).update({
+      db.ref(`affiliate_products/${id}`).update({
         active: nextActive,
         updatedAt: firebase.database.ServerValue.TIMESTAMP
       })
@@ -3451,7 +3452,7 @@
       if (!item) return;
 
       openDeleteConfirmModal(`Permanently delete affiliate product <strong>"${escapeHtml(item.title)}"</strong>?`, () => {
-        db.ref(`affiliateProducts/${id}`).remove()
+        db.ref(`affiliate_products/${id}`).remove()
           .then(() => {
             pushToast('Affiliate product removed', 'success');
             recordActivity('DELETE_AFFILIATE_PRODUCT', 'Affiliate', `Deleted product ${item.title}`);
